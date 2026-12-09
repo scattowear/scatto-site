@@ -1,0 +1,67 @@
+---
+name: scatto-gestor
+description: Painel de gestão do site da Scatto (scattowear/scatto-site). Use quando alguém da Scatto quiser ver o que está no ar ou mudar o conteúdo do site: marcar peça, cor ou tamanho como esgotado, mudar preço, nome ou descrição de camiseta, trocar textos, fotos do banner, nome da coleção, link do canal ou contatos; ou quando colar um "PEDIDO DE ALTERAÇÃO" gerado pelo painel; ou quando disser "subir"/"publicar" o site. Não use pra mudar layout, estilo ou estrutura do site.
+---
+
+# Gestor do site da Scatto
+
+O site da Scatto é estático e fica no repositório GitHub **scattowear/scatto-site** (branch `main`). Todo push na `main` publica sozinho no Cloudflare (https://scatto-site.scattowear.workers.dev, depois scattowear.com.br) em 1 ou 2 minutos.
+
+Tudo o que muda no dia a dia fica num arquivo só: **`content.js`** na raiz do repositório. Ele define `window.SCATTO_CONTENT = { ... };` com um objeto JSON. Esta skill mexe **apenas** nesse arquivo (e, se pedirem foto nova, adiciona a imagem em `assets/images/`). Nunca altere `index.html`, `css/` ou `js/` por esta skill: isso é mudança de estrutura e deve ser pedida à parte, seguindo o `CLAUDE.md` do repositório.
+
+## Regra de ouro: nada vai pro ar sem o comando
+
+- Alterações ficam **pendentes** até a pessoa dizer claramente **"subir"** (ou "publicar", "pode subir", "manda pro ar").
+- Nunca faça push, nem commit na web do GitHub, por conta própria, mesmo que o pedido pareça pequeno ou urgente.
+- Antes de subir, mostre o resumo do que vai pro ar e peça a confirmação se ela ainda não foi dada para esse conjunto de mudanças.
+
+## Fluxo
+
+1. **Ler o que está no ar.** Pegue o `content.js` atual da `main` (veja "Como acessar o repositório" abaixo).
+2. **Abrir o painel.** Leia `painel.html` (nesta pasta da skill). Troque o trecho `/*__SCATTO_CONTENT__*/null` pelo objeto JSON do `content.js` (só o objeto, sem `window.SCATTO_CONTENT =` e sem `;`). Mostre o resultado como **artefato HTML** (no Claude web/app) ou salve e abra no navegador (no Claude Code). Diga em uma linha como usar: editar, clicar em "Revisar alterações", "Copiar pedido" e colar no chat.
+   - Se a pessoa pedir algo simples direto no chat ("a Space branca G esgotou"), pode pular o painel e aplicar direto no objeto, mostrando o resumo.
+3. **Receber o pedido.** O painel gera um texto que começa com `SCATTO · PEDIDO DE ALTERAÇÃO`, com um resumo e o objeto completo em JSON. Valide antes de aplicar (veja "Validação").
+4. **Aplicar como pendente.** Monte o novo `content.js` mantendo o comentário do topo e o formato `window.SCATTO_CONTENT = {...};` (JSON com 2 espaços). Mostre um resumo curto do que mudou. Não publique.
+5. **Subir só com o comando.** Quando a pessoa disser "subir", publique (veja abaixo) e, depois de uns 2 minutos, confira o site no ar se tiver acesso à internet.
+
+## Como acessar o repositório
+
+### No Claude Code (computador com git)
+- Procure um clone local de `scatto-site` (ex.: `C:\Users\...\scatto-site` ou a pasta atual). Se não houver, clone: `git clone https://github.com/scattowear/scatto-site.git` (o login do GitHub abre no navegador; a pessoa entra com a conta dela, que precisa ser colaboradora do repositório).
+- Antes de começar: `git pull` na `main`.
+- Aplicar: escrever `content.js`, copiar fotos novas pra `assets/images/`, conferir com `python -m http.server` e abrir o site local. Fazer **commit local** com mensagem clara (ex.: "Conteúdo: Surplus esgotada, preço da Space"). Não fazer push.
+- Subir (só com o comando): `git push origin main`.
+- O painel também abre direto em `gestor/scatto-gestor/painel.html` servido pela pasta do site (ele lê `../../content.js` sozinho).
+
+### No Claude web ou app (claude.ai)
+- Leitura: use o conector do GitHub, se estiver ligado, pra ler `content.js` de scattowear/scatto-site. Sem conector, peça pra pessoa abrir https://github.com/scattowear/scatto-site/blob/main/content.js e colar o conteúdo (ou enviar o arquivo).
+- O Claude web não consegue gravar no GitHub. Então "aplicar" = entregar o novo `content.js` completo, pronto, num bloco de código ou arquivo.
+- Subir (só com o comando): explique em 3 passos curtos: abrir https://github.com/scattowear/scatto-site/edit/main/content.js, apagar tudo e colar o novo conteúdo, clicar em **Commit changes**. Em 1 ou 2 minutos está no ar.
+- Foto nova: a pessoa envia em https://github.com/scattowear/scatto-site/upload/main/assets/images e o `content.js` aponta pra `assets/images/<nome-do-arquivo>`.
+
+## Formato do conteúdo (content.js)
+
+- `banner.titulo`: texto; `\n` quebra a linha. `banner.fotos`: lista de caminhos; a primeira aparece primeiro e elas trocam no chiado de TV.
+- `frase.texto`, `frase.assinatura`: a frase de efeito depois do banner.
+- `sobre.titulo` (lista de linhas), `sobre.o_que_e`, `sobre.pra_quem_e`: modal Sobre nós.
+- `colecao`: `nome` (aparece no menu, na seção e no rodapé; a coleção atual é "1nitial", sempre escrita assim, nunca "Drop"), `etiqueta`, `texto`, `especificacoes` (lista de `{nome, valor}`), `foto` (vazio = espaço reservado).
+- `camisetas`: lista. Cada uma tem `id` (fixo, liga a peça à estampa desenhada: **nunca mude**), `nome`, `preco` (número, em reais), `descricao`, `caimento`, `visivel`, `esgotada`, `cor_inicial` (`preto` ou `branco`), `cores.preto|branco.disponivel` e `cores.<cor>.tamanhos_esgotados` (lista com `P`, `M`, `G`, `GG`), `medidas.<tamanho>` = `[largura, comprimento, ombro, manga]` em cm.
+- `canal.titulo`, `canal.texto`, `canal.link` (link do canal do WhatsApp; vazio mostra "em breve").
+- `contato.whatsapp` (só números com 55 e DDD), `contato.instagram`, `contato.tiktok` (links completos ou vazio).
+- `rodape.frase`.
+
+Como o site mostra: peça `esgotada` fica apagada com "Esgotado" no lugar do preço; cor indisponível fica riscada e mostra "Esgotado nesta cor"; tamanho esgotado aparece riscado e não abre o WhatsApp; `visivel: false` tira a peça do site.
+
+## Validação (antes de aplicar)
+
+- O JSON precisa ser válido e ter todas as chaves acima. Não remova chaves.
+- `id` das camisetas igual ao atual, sem ids novos (peça nova com estampa nova é mudança de estrutura: avise e não faça por aqui).
+- Preço número positivo; tamanhos só `P`, `M`, `G`, `GG`; cores só `preto` e `branco`; medidas 4 números por tamanho.
+- WhatsApp só dígitos (10 a 13). Links começando com `https://`.
+- Caminho de foto novo precisa existir no repositório (ou a pessoa precisa enviar o arquivo).
+- Textos: manter o tom da marca (curto, direto, preto e branco, streetwear premium). Se um texto ficar muito longo, sugira encurtar, mas respeite a escolha da pessoa.
+- Se algo estiver errado, explique em uma frase e peça a correção; não aplique pela metade.
+
+## Jeito de falar
+
+Responda em português, curto e direto. Diga sempre se as mudanças estão **pendentes** ou **no ar**.

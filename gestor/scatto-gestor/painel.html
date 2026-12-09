@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scatto · Gestão do site</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --soft:#f4f4f4; --line:#e4e4e4; --muted:#8c8c8c; --ok:#0b0b0b; --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--soft); color: var(--ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  .label { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; background: var(--ink); color: var(--paper); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 34px; fill: currentColor; }
+  .brand strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .brand span { display: block; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .55; margin-top: 2px; }
+  .pending { display: flex; align-items: center; gap: 12px; }
+  .count { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+  .btn { padding: 11px 18px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: var(--paper); color: var(--ink); transition: opacity .2s, transform .2s; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn:not(:disabled):hover { transform: translateY(-1px); }
+  .btn--ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+  .btn--dark { background: var(--ink); color: var(--paper); }
+
+  nav { display: flex; gap: 4px; padding: 14px 24px 0; max-width: 1080px; margin: 0 auto; }
+  nav button { padding: 10px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  nav button.on { background: var(--ink); color: var(--paper); }
+  main { max-width: 1080px; margin: 0 auto; padding: 18px 24px 80px; }
+  .note { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; background: var(--paper); border: 1px dashed var(--line); font-size: 13px; color: #555; }
+
+  .card { background: var(--paper); border-radius: 16px; padding: 22px; margin-bottom: 14px; border: 1px solid var(--line); }
+  .card.is-changed { border-color: var(--ink); }
+  .card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .card__head h3 { font-size: 18px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.wide { grid-column: 1 / -1; }
+  input[type=text], input[type=number], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); outline: none; transition: border-color .2s; }
+  input:focus, textarea:focus, select:focus { border-color: var(--ink); }
+  textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+  .changed { border-color: var(--ink) !important; background: #fafafa !important; }
+
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; user-select: none; }
+  .toggle input { display: none; }
+  .toggle i { width: 34px; height: 20px; border-radius: 99px; background: var(--line); position: relative; transition: background .2s; }
+  .toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .toggle input:checked + i { background: var(--ink); }
+  .toggle input:checked + i::after { transform: translateX(14px); }
+  .toggles { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  .colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .color { border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .color__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+  .swatch b { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #cfcfcf; }
+  .sizes { display: flex; gap: 6px; }
+  .sizes button { width: 44px; height: 38px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+  .sizes button.out { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: line-through; }
+  .sizes.off { opacity: .35; pointer-events: none; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { padding: 6px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 400; }
+  td input { text-align: center; padding: 7px 4px; }
+  td:first-child { font-weight: 700; text-align: left; }
+  details summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 16px; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .row .x { flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); }
+  .add { align-self: flex-start; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid currentColor; padding-bottom: 1px; margin-top: 4px; }
+
+  .modal { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 20px; background: rgba(10,10,10,.5); backdrop-filter: blur(6px); }
+  .modal.on { display: grid; }
+  .modal__box { width: min(760px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: var(--paper); border-radius: 18px; padding: 26px; }
+  .modal__box h3 { font-size: 20px; margin: 6px 0 4px; }
+  .changes { margin: 16px 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .changes li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; }
+  .changes li span:last-child { color: var(--muted); text-align: right; }
+  .out { width: 100%; height: 160px; font: 11px/1.45 var(--mono); padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+  .empty { padding: 50px 20px; text-align: center; }
+  .empty p { color: var(--muted); margin: 10px 0 18px; }
+  @media (max-width: 640px) { header { flex-wrap: wrap; } nav { overflow-x: auto; } .card { padding: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="404 296 726 424" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg>
+    <div><strong>Scatto</strong><span>Gestão do site</span></div>
+  </div>
+  <div class="pending">
+    <span class="count" id="count">Nenhuma alteração</span>
+    <button class="btn btn--ghost" id="undo" disabled>Desfazer tudo</button>
+    <button class="btn" id="review" disabled>Revisar alterações</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="pecas" class="on">Peças</button>
+  <button data-tab="textos">Textos</button>
+  <button data-tab="banner">Banner e coleção</button>
+  <button data-tab="contatos">Contatos</button>
+</nav>
+<main id="view"></main>
+
+<div class="modal" id="modal">
+  <div class="modal__box">
+    <span class="label">Pedido de alteração</span>
+    <h3 id="mTitle">Revise antes de enviar</h3>
+    <p class="hint">Nada vai pro ar ainda. Copie o pedido e cole no chat com o Claude. Ele aplica no site e só publica quando você disser <b>"subir"</b>.</p>
+    <ul class="changes" id="changes"></ul>
+    <span class="label">Pedido para o Claude</span>
+    <textarea class="out" id="out" readonly></textarea>
+    <div class="actions">
+      <button class="btn btn--ghost" id="close" style="color:var(--ink)">Voltar e editar</button>
+      <button class="btn btn--dark" id="copy">Copiar pedido</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* O Claude troca a linha abaixo pelo conteúdo atual do site (o objeto de content.js). */
+const INITIAL = /*__SCATTO_CONTENT__*/null;
+
+const SIZES = ["P", "M", "G", "GG"];
+const COLOR_NAMES = { preto: "Preta", branco: "Branca" };
+const MEASURES = ["Largura", "Compr.", "Ombro", "Manga"];
+let original, state, tab = "pecas";
+
+const $ = (s, r = document) => r.querySelector(s);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+const get = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+function set(o, p, v) { const ks = p.split("."); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; }
+const same = (p) => JSON.stringify(get(state, p)) === JSON.stringify(get(original, p));
+
+/* ---------- campos ---------- */
+function input(path, label, opts = {}) {
+  const v = get(state, path);
+  const cls = `field${opts.wide ? " wide" : ""}`;
+  const ch = same(path) ? "" : " changed";
+  const ctl = opts.area
+    ? `<textarea data-path="${path}" class="${ch}" rows="${opts.rows || 3}">${esc(v)}</textarea>`
+    : `<input type="${opts.number ? "number" : "text"}" data-path="${path}" ${opts.number ? 'data-num step="1"' : ""} class="${ch}" value="${esc(v)}" placeholder="${esc(opts.ph || "")}">`;
+  return `<label class="${cls}"><span class="label">${label}</span>${ctl}${opts.hint ? `<span class="hint">${opts.hint}</span>` : ""}</label>`;
+}
+function toggle(path, label, invert) {
+  const v = !!get(state, path);
+  return `<label class="toggle"><input type="checkbox" data-path="${path}" ${invert ? "data-invert" : ""} ${(invert ? !v : v) ? "checked" : ""}><i></i>${label}</label>`;
+}
+function listField(path, label, hint) {
+  const arr = get(state, path) || [];
+  return `<div class="field wide"><span class="label">${label}</span><div class="list">${arr.map((v, i) =>
+    `<div class="row"><input type="text" data-path="${path}.${i}" class="${same(`${path}.${i}`) ? "" : "changed"}" value="${esc(v)}"><button class="x" data-del="${path}" data-i="${i}" title="Remover">×</button></div>`).join("")}
+    <button class="add" data-add="${path}">+ Adicionar</button></div>${hint ? `<span class="hint">${hint}</span>` : ""}</div>`;
+}
+
+/* ---------- abas ---------- */
+const VIEWS = {
+  pecas() {
+    return `<p class="note">Marque o que esgotou: a peça inteira, uma cor ou só alguns tamanhos (clique no tamanho pra marcar). Peça oculta some do site. Pra criar uma peça nova com estampa nova, peça pro Claude: isso muda a estrutura.</p>` +
+      state.camisetas.map((t, i) => {
+        const p = `camisetas.${i}`;
+        const changed = !same(p) ? " is-changed" : "";
+        return `<section class="card${changed}">
+          <div class="card__head"><h3>Camiseta ${esc(t.nome)}</h3>
+            <div class="toggles">${toggle(`${p}.visivel`, "Aparece no site")}${toggle(`${p}.esgotada`, "Esgotada")}</div></div>
+          <div class="grid">
+            ${input(`${p}.nome`, "Nome")}
+            ${input(`${p}.preco`, "Preço (R$)", { number: true })}
+            <label class="field"><span class="label">Cor que aparece primeiro</span>
+              <select data-path="${p}.cor_inicial" class="${same(`${p}.cor_inicial`) ? "" : "changed"}">${Object.keys(t.cores).map((c) => `<option value="${c}" ${t.cor_inicial === c ? "selected" : ""}>${COLOR_NAMES[c] || c}</option>`).join("")}</select></label>
+            ${input(`${p}.descricao`, "Descrição curta")}
+            ${input(`${p}.caimento`, "Caimento (tabela de medidas)", { wide: true })}
+          </div>
+          <div class="colors">${Object.keys(t.cores).map((c) => {
+            const cp = `${p}.cores.${c}`; const on = t.cores[c].disponivel !== false;
+            return `<div class="color"><div class="color__top"><span class="swatch"><b style="background:${c === "preto" ? "#151515" : "#fafafa"}"></b>${COLOR_NAMES[c] || c}</span>${toggle(`${cp}.disponivel`, "Disponível")}</div>
+              <div class="sizes${on && !t.esgotada ? "" : " off"}">${SIZES.map((s) => `<button data-size="${cp}" data-s="${s}" class="${(t.cores[c].tamanhos_esgotados || []).includes(s) ? "out" : ""}">${s}</button>`).join("")}</div>
+              <p class="hint">Riscado = tamanho esgotado nessa cor.</p></div>`;
+          }).join("")}</div>
+          <details><summary>Medidas (cm)</summary><table><tr><th>Tam.</th>${MEASURES.map((m) => `<th>${m}</th>`).join("")}</tr>
+            ${SIZES.map((s) => `<tr><td>${s}</td>${[0, 1, 2, 3].map((k) => `<td><input type="number" data-num data-path="${p}.medidas.${s}.${k}" class="${same(`${p}.medidas.${s}.${k}`) ? "" : "changed"}" value="${esc(get(state, `${p}.medidas.${s}.${k}`))}"></td>`).join("")}</tr>`).join("")}
+          </table></details>
+        </section>`;
+      }).join("");
+  },
+  textos() {
+    return `<section class="card"><div class="card__head"><h3>Frase de efeito</h3></div><div class="grid">
+        ${input("frase.texto", "Frase", { wide: true, area: true, rows: 2 })}${input("frase.assinatura", "Assinatura")}</div></section>
+      <section class="card"><div class="card__head"><h3>Sobre nós</h3></div><div class="grid">
+        ${listField("sobre.titulo", "Título (uma linha por campo)")}
+        ${input("sobre.o_que_e", "O que é", { wide: true, area: true, rows: 4 })}
+        ${input("sobre.pra_quem_e", "Pra quem é", { wide: true, area: true, rows: 4 })}</div></section>
+      <section class="card"><div class="card__head"><h3>Canal de lançamentos</h3></div><div class="grid">
+        ${input("canal.titulo", "Título", { wide: true })}${input("canal.texto", "Texto", { wide: true, area: true, rows: 2 })}
+        ${input("canal.link", "Link do canal no WhatsApp", { wide: true, ph: "https://whatsapp.com/channel/...", hint: "Vazio mostra o aviso \"em breve\"." })}</div></section>
+      <section class="card"><div class="card__head"><h3>Rodapé</h3></div><div class="grid">${input("rodape.frase", "Frase do rodapé", { wide: true })}</div></section>`;
+  },
+  banner() {
+    const specs = state.colecao.especificacoes;
+    return `<section class="card"><div class="card__head"><h3>Banner do início</h3></div><div class="grid">
+        ${input("banner.titulo", "Título (Enter quebra a linha)", { wide: true, area: true, rows: 2 })}
+        ${listField("banner.fotos", "Fotos do banner (trocam no chiado de TV)", "Caminho da foto no site, ex.: assets/images/capa-3.png. Foto nova: mande o arquivo pro Claude junto com o pedido.")}</div></section>
+      <section class="card"><div class="card__head"><h3>Coleção atual</h3></div><div class="grid">
+        ${input("colecao.nome", "Nome da coleção", { hint: "Aparece no menu, na seção e no rodapé." })}${input("colecao.etiqueta", "Etiqueta acima do nome")}
+        ${input("colecao.texto", "Texto", { wide: true, area: true, rows: 2 })}
+        ${input("colecao.foto", "Foto da seção", { wide: true, ph: "assets/images/colecao.jpg", hint: "Vazio mostra o espaço reservado. Foto nova: mande o arquivo pro Claude." })}
+        <div class="field wide"><span class="label">Especificações</span><div class="list">${specs.map((s, i) =>
+          `<div class="row"><input type="text" data-path="colecao.especificacoes.${i}.nome" class="${same(`colecao.especificacoes.${i}.nome`) ? "" : "changed"}" value="${esc(s.nome)}"><input type="text" data-path="colecao.especificacoes.${i}.valor" class="${same(`colecao.especificacoes.${i}.valor`) ? "" : "changed"}" value="${esc(s.valor)}"><button class="x" data-del="colecao.especificacoes" data-i="${i}">×</button></div>`).join("")}
+          <button class="add" data-add-spec>+ Adicionar</button></div></div></div></section>`;
+  },
+  contatos() {
+    return `<section class="card"><div class="card__head"><h3>Contatos</h3></div><div class="grid">
+      ${input("contato.whatsapp", "WhatsApp da loja", { hint: "Só números, com 55 e DDD. Ex.: 5583999999999" })}
+      ${input("contato.instagram", "Link do Instagram", { ph: "https://instagram.com/..." })}
+      ${input("contato.tiktok", "Link do TikTok", { ph: "https://tiktok.com/@..." })}</div></section>`;
+  },
+};
+
+function render() {
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  const y = scrollY;
+  $("#view").innerHTML = VIEWS[tab]();
+  scrollTo(0, y);
+  refreshCount();
+}
+
+/* ---------- diferenças ---------- */
+function flat(o, pre = "", out = {}) {
+  if (o && typeof o === "object") {
+    if (Array.isArray(o) && o.every((x) => typeof x !== "object")) { out[pre] = JSON.stringify(o); return out; }
+    Object.keys(o).forEach((k) => flat(o[k], pre ? `${pre}.${k}` : k, out));
+  } else out[pre] = JSON.stringify(o);
+  return out;
+}
+const LABELS = { visivel: "aparece no site", esgotada: "esgotada", nome: "nome", preco: "preço", descricao: "descrição", caimento: "caimento", cor_inicial: "cor inicial", disponivel: "disponível", tamanhos_esgotados: "tamanhos esgotados" };
+function describe(path) {
+  const k = path.split(".");
+  if (k[0] === "camisetas") {
+    const t = get(original, `camisetas.${k[1]}`) || get(state, `camisetas.${k[1]}`);
+    const who = `Camiseta ${t.nome}`;
+    if (k[2] === "cores") return `${who} · ${COLOR_NAMES[k[3]] || k[3]} · ${LABELS[k[4]] || k[4]}`;
+    if (k[2] === "medidas") return `${who} · medida ${k[3]} ${MEASURES[k[4]] || ""}`;
+    return `${who} · ${LABELS[k[2]] || k[2]}`;
+  }
+  return k.join(" › ").replace(/_/g, " ");
+}
+const show = (v) => { if (v === undefined) return "(vazio)"; const x = JSON.parse(v); if (x === true) return "sim"; if (x === false) return "não"; if (Array.isArray(x)) return x.length ? x.join(", ") : "nenhum"; return x === "" ? "(vazio)" : String(x); };
+function changes() {
+  const a = flat(original), b = flat(state);
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] !== b[k]).map((k) => ({ path: k, label: describe(k), from: show(a[k]), to: show(b[k]) }));
+}
+function refreshCount() {
+  const n = changes().length;
+  $("#count").textContent = n ? `${n} ${n > 1 ? "alterações" : "alteração"} pendente${n > 1 ? "s" : ""}` : "Nenhuma alteração";
+  $("#review").disabled = $("#undo").disabled = !n;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("input", (e) => {
+  const el = e.target; const p = el.dataset.path; if (!p) return;
+  let v = el.type === "checkbox" ? (el.hasAttribute("data-invert") ? !el.checked : el.checked) : el.value;
+  if (el.hasAttribute("data-num")) v = v === "" ? 0 : Number(v);
+  set(state, p, v);
+  if (el.type !== "checkbox" && el.tagName !== "SELECT") { el.classList.toggle("changed", !same(p)); refreshCount(); }
+  else render();
+});
+document.addEventListener("change", (e) => { if (e.target.tagName === "SELECT") render(); });
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; render(); return; }
+  const sz = e.target.closest("[data-size]");
+  if (sz) { const p = `${sz.dataset.size}.tamanhos_esgotados`; const arr = get(state, p) || []; const s = sz.dataset.s;
+    set(state, p, arr.includes(s) ? arr.filter((x) => x !== s) : SIZES.filter((x) => x === s || arr.includes(x))); render(); return; }
+  const add = e.target.closest("[data-add]"); if (add) { get(state, add.dataset.add).push(""); render(); return; }
+  if (e.target.closest("[data-add-spec]")) { state.colecao.especificacoes.push({ nome: "", valor: "" }); render(); return; }
+  const del = e.target.closest("[data-del]"); if (del) { get(state, del.dataset.del).splice(+del.dataset.i, 1); render(); }
+});
+$("#undo").onclick = () => { if (confirm("Desfazer todas as alterações pendentes?")) { state = clone(original); render(); } };
+$("#review").onclick = () => {
+  const list = changes();
+  $("#changes").innerHTML = list.map((c) => `<li><span>${esc(c.label)}</span><span>${esc(c.from)} → <b style="color:var(--ink)">${esc(c.to)}</b></span></li>`).join("");
+  $("#mTitle").textContent = `${list.length} ${list.length > 1 ? "alterações" : "alteração"} pra revisar`;
+  $("#out").value = [
+    "SCATTO · PEDIDO DE ALTERAÇÃO (painel de gestão)",
+    "Aplique no content.js do site. NÃO publique: só suba quando eu disser \"subir\".",
+    "",
+    "Resumo:",
+    ...list.map((c) => `- ${c.label}: ${c.from} → ${c.to}`),
+    "",
+    "Novo conteúdo (objeto completo de window.SCATTO_CONTENT):",
+    "```json",
+    JSON.stringify(state, null, 2),
+    "```",
+  ].join("\n");
+  $("#modal").classList.add("on");
+};
+$("#close").onclick = () => $("#modal").classList.remove("on");
+$("#modal").onclick = (e) => { if (e.target.id === "modal") $("#modal").classList.remove("on"); };
+$("#copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("#out").value); } catch { $("#out").select(); document.execCommand("copy"); }
+  $("#copy").textContent = "Copiado! Cole no chat";
+  setTimeout(() => ($("#copy").textContent = "Copiar pedido"), 2500);
+};
+
+/* ---------- início ---------- */
+function start(data) { original = clone(data); state = clone(data); render(); }
+function parseContentJs(txt) { const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); return JSON.parse(txt.slice(a, b + 1)); }
+if (INITIAL) start(INITIAL);
+else {
+  // Aberto direto da pasta do site? tenta ler ../../content.js; senão, pede o arquivo.
+  fetch("../../content.js").then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => start(parseContentJs(t))).catch(() => {
+    $("#view").innerHTML = `<div class="card empty"><h3>Carregue o conteúdo do site</h3><p>Escolha o arquivo content.js do site da Scatto.</p>
+      <input type="file" id="file" accept=".js,.json"></div>`;
+    $("#file").onchange = async (e) => { try { start(parseContentJs(await e.target.files[0].text())); } catch { alert("Não consegui ler esse arquivo. Use o content.js do site."); } };
+  });
+}
+</script>
+</body>
+</html>
