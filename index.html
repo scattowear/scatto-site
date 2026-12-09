@@ -36,7 +36,7 @@
       <span class="nav__pill" id="navPill" aria-hidden="true"></span>
       <a href="#top" data-nav="home">Home</a>
       <a href="#shop" data-nav="shop">Vista Scatto</a>
-      <a href="#drop" data-nav="drop">1nitial</a>
+      <a href="#drop" data-nav="drop" data-c="colecao.nome">1nitial</a>
       <a href="#sobre" data-nav="about" data-about>Sobre nós</a>
     </nav>
     <div class="header__right">
@@ -57,7 +57,7 @@
   <div class="menu" id="menu">
     <a href="#top">Home</a>
     <a href="#shop">Vista Scatto</a>
-    <a href="#drop">1nitial</a>
+    <a href="#drop" data-c="colecao.nome">1nitial</a>
     <a href="#sobre" data-about>Sobre nós</a>
   </div>
 
@@ -108,11 +108,11 @@
       <div class="about__cols">
         <div class="about__col">
           <span class="about__label">01 — O que é</span>
-          <p>A Scatto é uma marca de camisetas oversized feita no Brasil. Algodão pesado, corte reto, ombro caído e estampas pensadas pra durar mais que uma estação. Coleções pequenas, poucas peças, sem reposição infinita.</p>
+          <p data-c="sobre.o_que_e">A Scatto é uma marca de camisetas oversized feita no Brasil. Algodão pesado, corte reto, ombro caído e estampas pensadas pra durar mais que uma estação. Coleções pequenas, poucas peças, sem reposição infinita.</p>
         </div>
         <div class="about__col">
           <span class="about__label">02 — Pra quem é</span>
-          <p>Pra quem vive a cidade e se veste pra ela. Pra quem prefere uma peça boa a dez peças iguais e quer conforto sem abrir mão de presença. Se você ocupa espaço, a Scatto foi feita pra você.</p>
+          <p data-c="sobre.pra_quem_e">Pra quem vive a cidade e se veste pra ela. Pra quem prefere uma peça boa a dez peças iguais e quer conforto sem abrir mão de presença. Se você ocupa espaço, a Scatto foi feita pra você.</p>
         </div>
       </div>
       <div class="about__bottom">
@@ -138,7 +138,7 @@
         <span class="hero__roll"></span>
       </div>
       <div class="hero__content">
-        <h1 class="hero__title">Feito pra<br>ocupar espaço.</h1>
+        <h1 class="hero__title" data-c="banner.titulo">Feito pra<br>ocupar espaço.</h1>
         <a href="#shop" class="link-btn" data-magnetic>Ver coleção</a>
       </div>
       <span class="hero__scroll" aria-hidden="true">↓</span>
@@ -159,8 +159,8 @@
           <text><textPath href="#sealPath" textLength="286" lengthAdjust="spacing">SCATTO · SUA PRESENÇA FALA · OVERSIZED · </textPath></text></svg>
           <svg class="intro__seal-s" viewBox="404 296 726 424" id="sealMark"></svg>
         </div>
-        <p class="intro__text" id="manifestoText">Sua presença não precisa de explicação. Seu estilo fala por você.</p>
-        <cite class="label intro__cite" id="introCite">— Scatto</cite>
+        <p class="intro__text" id="manifestoText" data-c="frase.texto">Sua presença não precisa de explicação. Seu estilo fala por você.</p>
+        <cite class="label intro__cite" id="introCite" data-c="frase.assinatura">— Scatto</cite>
       </blockquote>
     </section>
 
@@ -181,12 +181,12 @@
 
     <!-- A camiseta: detalhes -->
     <section class="drop" id="drop">
-      <div class="drop__img ph ph--2" data-reveal="clip"><span class="ph__label">foto detalhe da camiseta</span></div>
+      <div class="drop__img ph ph--2" id="dropImg" data-reveal="clip"><span class="ph__label">foto detalhe da camiseta</span></div>
       <div class="drop__text" data-reveal>
-        <span class="label">Oversized</span>
-        <h2 class="h2">1nitial</h2>
-        <p>Camiseta boxy, ombro caído e tecido encorpado, em preto e branco. Pensada pra cidade.</p>
-        <ul class="specs">
+        <span class="label" data-c="colecao.etiqueta">Oversized</span>
+        <h2 class="h2" data-c="colecao.nome">1nitial</h2>
+        <p data-c="colecao.texto">Camiseta boxy, ombro caído e tecido encorpado, em preto e branco. Pensada pra cidade.</p>
+        <ul class="specs" id="dropSpecs">
           <li><span>Tecido</span><span>100% algodão</span></li>
           <li><span>Gramatura</span><span>240 g/m²</span></li>
           <li><span>Modelagem</span><span>Oversized</span></li>
@@ -205,8 +205,8 @@
     <section class="cta" id="lista">
       <span class="label">Lançamentos</span>
       <div class="cta__body">
-        <h2 class="h2" data-reveal>Fique por dentro dos lançamentos primeiro.</h2>
-        <p class="cta__sub">Entre no canal da Scatto no WhatsApp e veja as novas peças antes de todo mundo.</p>
+        <h2 class="h2" data-reveal data-c="canal.titulo">Fique por dentro dos lançamentos primeiro.</h2>
+        <p class="cta__sub" data-c="canal.texto">Entre no canal da Scatto no WhatsApp e veja as novas peças antes de todo mundo.</p>
         <a class="cta__btn" id="channelBtn" href="#" target="_blank" rel="noopener" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#waPath"/></svg>
           <span>Entrar no canal</span><span class="cta__arrow">→</span>
@@ -220,17 +220,18 @@
     <div class="footer__cols">
       <div class="footer__brand">
         <div class="footer__wordmark" data-logotype aria-label="Scatto"></div>
-        <p>Feito pra ocupar espaço.</p>
+        <p data-c="rodape.frase">Feito pra ocupar espaço.</p>
       </div>
       <div><h4 class="label">Ajuda</h4><a href="#">Trocas</a><a href="#">Medidas</a><a href="#">Contato</a></div>
-      <div><h4 class="label">1nitial</h4><a href="#shop">Estampa 01</a><a href="#shop">Estampa 02</a><a href="#shop">Estampa 03</a></div>
-      <div><h4 class="label">Siga</h4><a href="#">Instagram</a><a href="#">TikTok</a></div>
+      <div id="footTees"><h4 class="label">1nitial</h4><a href="#shop">Concrete</a><a href="#shop">Space</a><a href="#shop">Surplus</a></div>
+      <div><h4 class="label">Siga</h4><a href="#" id="socialIg">Instagram</a><a href="#" id="socialTt">TikTok</a></div>
     </div>
     <div class="footer__bottom label">
       <span>© 2026 Scatto</span>
     </div>
   </footer>
 
+  <script src="content.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

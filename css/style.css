@@ -721,3 +721,13 @@ html { scroll-padding-top: 96px; }
 .band__title { font-size: clamp(24px, 2.8vw, 42px); }
 .band__line { bottom: 16px; }
 @media (max-width: 860px) { html { scroll-padding-top: 76px; } .band { padding: 26px 20px 30px; } .band__line { bottom: 14px; } }
+
+/* ===== Esgotados (vêm do content.js) ===== */
+.tee__quick button.is-out { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.tee__quick button.is-out:hover { background: transparent; color: inherit; }
+.tee__quick > span:only-child { padding: 0 16px; }
+.tee.is-soldout .tee__views { opacity: .45; }
+.tee__colors button.is-out { position: relative; }
+.tee__colors button.is-out::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 1px; background: var(--muted); transform: rotate(-45deg); }
+.drop__img.has-photo { background-size: cover; background-position: center; }
+.drop__img.has-photo .ph__label { display: none; }

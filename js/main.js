@@ -8,6 +8,32 @@ const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+// ----- Conteúdo editável (content.js) -----
+const C = window.SCATTO_CONTENT || {};
+const getC = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
+const esc = (v) => String(v).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+document.querySelectorAll("[data-c]").forEach((el) => {
+  const v = getC(el.dataset.c);
+  if (typeof v === "string" && v) el.innerHTML = esc(v).replace(/\n/g, "<br>");
+});
+(() => {
+  const col = C.colecao || {};
+  if (col.nome) document.title = `SCATTO | ${col.nome}`;
+  const t = C.sobre && C.sobre.titulo;
+  if (Array.isArray(t) && t.length) document.getElementById("aboutTitle").innerHTML =
+    t.map((l) => `<span class="about__line"><span>${esc(l)}</span></span>`).join("");
+  if (Array.isArray(col.especificacoes)) document.getElementById("dropSpecs").innerHTML =
+    col.especificacoes.map((e) => `<li><span>${esc(e.nome)}</span><span>${esc(e.valor)}</span></li>`).join("");
+  if (col.foto) { const img = document.getElementById("dropImg"); img.style.backgroundImage = `url("${col.foto}")`; img.classList.add("has-photo"); }
+  const foto = C.banner && C.banner.fotos && C.banner.fotos[0];
+  if (foto) document.querySelectorAll("#heroImg img").forEach((i) => (i.src = foto));
+  const ct = C.contato || {};
+  [["instagram", "socialIg"], ["tiktok", "socialTt"]].forEach(([k, id]) => { if (ct[k]) { const a = document.getElementById(id); a.href = ct[k]; a.target = "_blank"; a.rel = "noopener"; } });
+  const foot = document.getElementById("footTees");
+  if (foot && Array.isArray(C.camisetas)) foot.innerHTML = `<h4 class="label">${esc(col.nome || "Coleção")}</h4>` +
+    C.camisetas.filter((x) => x.visivel !== false).map((x) => `<a href="#shop">${esc(x.nome)}</a>`).join("");
+})();
+
 // ----- Desenhos do logo (mesmo de assets/images) -----
 const EMBLEM = '<path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/>';
 const LETTERS = [
@@ -43,18 +69,15 @@ const PRINTS = {
                    <text x="34" y="64" fill="${c}" font-family="Space Mono" font-size="3.2" letter-spacing=".4">COM SOBRA</text>`,
   },
 };
-const TEES = [
-  { id: 1, name: "Concrete", price: 179, stock: 100, color: "preto",  desc: "Emblema grande nas costas",
-    fit: "Boxy, ombro caído e comprimento padrão.",
-    // medidas em cm (peça estendida): largura do peito, comprimento, ombro a ombro, manga
-    sizes: { P: [56, 70, 60, 22], M: [58, 72, 62, 23], G: [61, 74, 65, 24], GG: [64, 76, 68, 25] } },
-  { id: 2, name: "Space",    price: 179, stock: 100, color: "branco", desc: "Círculos e frase nas costas",
-    fit: "Mais solta e um pouco mais longa.",
-    sizes: { P: [58, 73, 62, 23], M: [60, 75, 64, 24], G: [63, 77, 67, 25], GG: [66, 79, 70, 26] } },
-  { id: 3, name: "Surplus",  price: 179, stock: 100, color: "preto",  desc: "Barras em degradê nas costas",
-    fit: "Bem larga e mais curta, caimento quadrado.",
-    sizes: { P: [60, 68, 64, 22], M: [62, 70, 66, 23], G: [65, 72, 69, 24], GG: [68, 74, 72, 25] } },
-];
+const TEES = (C.camisetas || []).filter((t) => t.visivel !== false).map((t) => {
+  const cores = t.cores || { preto: {}, branco: {} };
+  const ok = (c) => cores[c] && cores[c].disponivel !== false;
+  const first = ok(t.cor_inicial) ? t.cor_inicial : (["preto", "branco"].find(ok) || t.cor_inicial || "preto");
+  return { id: t.id, name: t.nome, price: t.preco, color: first, desc: t.descricao, fit: t.caimento,
+           sizes: t.medidas, soldout: !!t.esgotada, cores };
+});
+const colorOut = (tee, c) => !tee.cores[c] || tee.cores[c].disponivel === false;
+const sizeOut = (tee, c, s) => ((tee.cores[c] || {}).tamanhos_esgotados || []).includes(s);
 const COLORS = { preto: { tee: "#151515", ink: "#f2f2f2" }, branco: { tee: "#fafafa", ink: "#151515" } };
 const SIZES = ["P", "M", "G", "GG"];
 
@@ -65,18 +88,24 @@ function teeSvg(tee, color, side, cls) {
 }
 
 const teesEl = document.getElementById("tees");
+function quickHtml(tee, color) {
+  if (tee.soldout) return `<span>Esgotado</span>`;
+  if (colorOut(tee, color)) return `<span>Esgotado nesta cor</span>`;
+  return `<span>Comprar</span><div>${SIZES.map((s) => sizeOut(tee, color, s)
+    ? `<button data-size="${s}" class="is-out" disabled aria-label="${s} esgotado">${s}</button>`
+    : `<button data-size="${s}">${s}</button>`).join("")}</div>`;
+}
 teesEl.innerHTML = TEES.map((t, i) => `
-  <article class="tee" data-id="${t.id}" data-color="${t.color}" data-cursor="Ver" data-reveal style="transition-delay:${i * 0.08}s">
+  <article class="tee${t.soldout ? " is-soldout" : ""}" data-id="${t.id}" data-color="${t.color}" data-cursor="Ver" data-reveal style="transition-delay:${i * 0.08}s">
     <div class="tee__img">
-      <span class="tee__tag">Estampa ${String(t.id).padStart(2, "0")}</span>
+      <span class="tee__tag">${t.soldout ? "Esgotado" : `Estampa ${String(t.id).padStart(2, "0")}`}</span>
       <span class="tee__side"><span>Costas</span><span>Frente</span></span>
       <div class="tee__views">${teeSvg(t, t.color, "front", "tee__front")}${teeSvg(t, t.color, "back", "tee__back")}</div>
-      <div class="tee__quick"><span>Comprar</span><div>${SIZES.map((s) => `<button data-size="${s}">${s}</button>`).join("")}</div></div>
+      <div class="tee__quick">${quickHtml(t, t.color)}</div>
     </div>
-    <div class="tee__info"><div><strong>Camiseta ${t.name}</strong><span class="tee__desc">${t.desc}</span></div><span>${brl(t.price)}</span></div>
+    <div class="tee__info"><div><strong>Camiseta ${esc(t.name)}</strong><span class="tee__desc">${esc(t.desc || "")}</span></div><span>${t.soldout ? "Esgotado" : brl(t.price)}</span></div>
     <div class="tee__colors">
-      <button class="${t.color === "preto" ? "is-on" : ""}" data-color="preto" style="background:#151515" aria-label="Preta"></button>
-      <button class="${t.color === "branco" ? "is-on" : ""}" data-color="branco" style="background:#fafafa" aria-label="Branca"></button>
+      ${["preto", "branco"].map((c) => `<button class="${t.color === c ? "is-on" : ""}${colorOut(t, c) ? " is-out" : ""}" data-color="${c}" style="background:${c === "preto" ? "#151515" : "#fafafa"}" aria-label="${c === "preto" ? "Preta" : "Branca"}${colorOut(t, c) ? " (esgotada)" : ""}"></button>`).join("")}
       <button class="tee__measure" data-measure>Ver medidas</button>
     </div>
   </article>`).join("");
@@ -84,7 +113,7 @@ teesEl.innerHTML = TEES.map((t, i) => `
 // ----- Comprar pelo WhatsApp -----
 // Número do WhatsApp da Scatto (tirado do QR code da loja: wa.me/message/NIHILWMHMBGEG1).
 // O link curto do QR não aceita mensagem personalizada, por isso usamos o número direto.
-const WHATSAPP = "558393706021";
+const WHATSAPP = (C.contato && C.contato.whatsapp) || "558393706021";
 const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 document.getElementById("waBtn").href = waLink("Olá! Gostaria de tirar uma dúvida com a Scatto.");
 
@@ -109,12 +138,13 @@ teesEl.addEventListener("click", (e) => {
     card.dataset.color = colorBtn.dataset.color;
     card.querySelectorAll(".tee__colors button[data-color]").forEach((b) => b.classList.toggle("is-on", b === colorBtn));
     card.querySelector(".tee__views").innerHTML = teeSvg(tee, card.dataset.color, "front", "tee__front") + teeSvg(tee, card.dataset.color, "back", "tee__back");
+    card.querySelector(".tee__quick").innerHTML = quickHtml(tee, card.dataset.color);
   }
   // medidas: abre a tabela dessa peça
   if (e.target.closest("[data-measure]")) { openSizes(tee); return; }
   // tamanho na barra rápida: abre o WhatsApp com o pedido escrito
   const sizeBtn = e.target.closest(".tee__quick button");
-  if (sizeBtn) {
+  if (sizeBtn && !sizeBtn.disabled) {
     const cor = card.dataset.color === "preto" ? "preta" : "branca";
     open(waLink(`Olá! Tenho interesse em comprar a Camiseta ${tee.name}, na cor ${cor}, tamanho ${sizeBtn.dataset.size}.`), "_blank", "noopener");
     showToast(`Abrindo o WhatsApp · ${tee.name} · ${cor} · ${sizeBtn.dataset.size}`);
@@ -237,8 +267,8 @@ document.getElementById("menuBtn").addEventListener("click", () => document.body
 document.querySelectorAll(".menu a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
 
 // ----- Canal de lançamentos (WhatsApp) -----
-// Cole aqui o link do canal quando ele for criado (ex.: https://whatsapp.com/channel/XXXX)
-const CHANNEL_URL = "";
+// O link do canal fica em content.js (canal.link). Vazio mostra "em breve".
+const CHANNEL_URL = (C.canal && C.canal.link) || "";
 const channelBtn = document.getElementById("channelBtn");
 if (CHANNEL_URL) channelBtn.href = CHANNEL_URL;
 else channelBtn.addEventListener("click", (e) => { e.preventDefault(); showToast("Canal de lançamentos em breve."); });
@@ -323,7 +353,7 @@ if (!reduced) {
   }, 70);
 
   // ----- Fotos da capa: trocam num chiadão -----
-  const HERO_PHOTOS = ["assets/images/capa.png?v=3", "assets/images/capa-2.png?v=1"];
+  const HERO_PHOTOS = (C.banner && C.banner.fotos && C.banner.fotos.length) ? C.banner.fotos : ["assets/images/capa.png"];
   HERO_PHOTOS.forEach((src) => (new Image().src = src)); // pré-carrega
   const heroMain = heroBox.querySelector("img:first-child");
   const slices = heroBox.querySelectorAll(".hero__slice");
