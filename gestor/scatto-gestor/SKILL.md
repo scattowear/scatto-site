@@ -9,6 +9,19 @@ O site da Scatto é estático e fica no repositório GitHub **scattowear/scatto-
 
 Tudo o que muda no dia a dia fica num arquivo só: **`content.js`** na raiz do repositório. Ele define `window.SCATTO_CONTENT = { ... };` com um objeto JSON. Esta skill mexe **apenas** nesse arquivo (e, se pedirem foto nova, adiciona a imagem em `assets/images/`). Nunca altere `index.html`, `css/` ou `js/` por esta skill: isso é mudança de estrutura e deve ser pedida à parte, seguindo o `CLAUDE.md` do repositório.
 
+## Onde usar: Claude Code (recomendado)
+
+O jeito completo é pelo **Claude Code**, que consegue gravar no repositório e publicar com o comando "subir". No Claude web/app comum dá pra preparar as mudanças, mas a publicação fica manual (3 cliques no GitHub).
+
+Ao começar, veja se você está no Claude Code com o repositório scattowear/scatto-site aberto (existe `content.js` e `CLAUDE.md` na pasta de trabalho). Se **não** estiver, explique em poucas linhas e siga com o fallback do Claude web:
+
+1. Abrir **https://claude.ai/code** (ou a aba **Code** do app do Claude).
+2. Na primeira vez, conectar o GitHub e autorizar a conta que tem acesso ao repositório (a conta precisa ser colaboradora de scattowear/scatto-site).
+3. Escolher o repositório **scattowear/scatto-site** e começar uma sessão.
+4. Pedir: "abre o painel do site" ou falar direto a mudança ("a Space branca G esgotou").
+
+Se a pessoa preferir continuar no Claude web mesmo, use o fluxo manual descrito em "No Claude web ou app".
+
 ## Regra de ouro: nada vai pro ar sem o comando
 
 - Alterações ficam **pendentes** até a pessoa dizer claramente **"subir"** (ou "publicar", "pode subir", "manda pro ar").
@@ -26,12 +39,13 @@ Tudo o que muda no dia a dia fica num arquivo só: **`content.js`** na raiz do r
 
 ## Como acessar o repositório
 
-### No Claude Code (computador com git)
-- Procure um clone local de `scatto-site` (ex.: `C:\Users\...\scatto-site` ou a pasta atual). Se não houver, clone: `git clone https://github.com/scattowear/scatto-site.git` (o login do GitHub abre no navegador; a pessoa entra com a conta dela, que precisa ser colaboradora do repositório).
-- Antes de começar: `git pull` na `main`.
-- Aplicar: escrever `content.js`, copiar fotos novas pra `assets/images/`, conferir com `python -m http.server` e abrir o site local. Fazer **commit local** com mensagem clara (ex.: "Conteúdo: Surplus esgotada, preço da Space"). Não fazer push.
-- Subir (só com o comando): `git push origin main`.
-- O painel também abre direto em `gestor/scatto-gestor/painel.html` servido pela pasta do site (ele lê `../../content.js` sozinho).
+### No Claude Code (claude.ai/code, app ou computador)
+- O repositório já vem aberto na sessão (claude.ai/code) ou num clone local. No computador, se não houver clone: `git clone https://github.com/scattowear/scatto-site.git` (o login do GitHub abre no navegador).
+- Antes de começar: atualize a `main` (`git pull`).
+- Painel: se a sessão consegue mostrar HTML (artefato ou navegador), abra o `painel.html` com o conteúdo injetado; no computador ele também abre servido pela pasta do site em `gestor/scatto-gestor/painel.html` (lê `../../content.js` sozinho). Se não der pra mostrar HTML, trabalhe por conversa: pergunte o que mudou e mostre o resumo antes/depois.
+- Aplicar: escrever `content.js` (e fotos novas em `assets/images/`), conferir que o JSON é válido e fazer **commit** com mensagem clara (ex.: "Conteúdo: Surplus esgotada, preço da Space"). Não fazer push. Diga que está **pendente**.
+- Subir (só com o comando): o Cloudflare publica a partir da branch **`main`**, então a mudança precisa chegar na `main`. Faça o commit na `main` e `git push origin main`. Se a sessão só permitir enviar para outra branch, envie a branch, abra um pull request para `main` e diga à pessoa que o site vai pro ar quando ela clicar em **Merge** no GitHub (o merge é o "subir").
+- Depois de subir, confira em 1 ou 2 minutos se https://scattowear.com.br/content.js (ou https://scatto-site.scattowear.workers.dev/content.js) já mostra a mudança.
 
 ### No Claude web ou app (claude.ai)
 - Leitura, nesta ordem (o repositório é **privado**, então não tente abrir o link do GitHub direto):
