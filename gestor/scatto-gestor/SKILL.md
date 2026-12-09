@@ -17,7 +17,7 @@ Tudo o que muda no dia a dia fica num arquivo só: **`content.js`** na raiz do r
 
 ## Fluxo
 
-1. **Ler o que está no ar.** Pegue o `content.js` atual da `main` (veja "Como acessar o repositório" abaixo).
+1. **Ler o que está no ar.** Pegue o `content.js` atual: no Claude Code, do clone local atualizado; no Claude web, do próprio site publicado (veja "Como acessar o repositório" abaixo).
 2. **Abrir o painel.** Leia `painel.html` (nesta pasta da skill). Troque o trecho `/*__SCATTO_CONTENT__*/null` pelo objeto JSON do `content.js` (só o objeto, sem `window.SCATTO_CONTENT =` e sem `;`). Mostre o resultado como **artefato HTML** (no Claude web/app) ou salve e abra no navegador (no Claude Code). Diga em uma linha como usar: editar, clicar em "Revisar alterações", "Copiar pedido" e colar no chat.
    - Se a pessoa pedir algo simples direto no chat ("a Space branca G esgotou"), pode pular o painel e aplicar direto no objeto, mostrando o resumo.
 3. **Receber o pedido.** O painel gera um texto que começa com `SCATTO · PEDIDO DE ALTERAÇÃO`, com um resumo e o objeto completo em JSON. Valide antes de aplicar (veja "Validação").
@@ -34,7 +34,12 @@ Tudo o que muda no dia a dia fica num arquivo só: **`content.js`** na raiz do r
 - O painel também abre direto em `gestor/scatto-gestor/painel.html` servido pela pasta do site (ele lê `../../content.js` sozinho).
 
 ### No Claude web ou app (claude.ai)
-- Leitura: use o conector do GitHub, se estiver ligado, pra ler `content.js` de scattowear/scatto-site. Sem conector, peça pra pessoa abrir https://github.com/scattowear/scatto-site/blob/main/content.js e colar o conteúdo (ou enviar o arquivo).
+- Leitura, nesta ordem (o repositório é **privado**, então não tente abrir o link do GitHub direto):
+  1. Busque o arquivo publicado do site: https://scattowear.com.br/content.js e, se falhar, https://scatto-site.scattowear.workers.dev/content.js (use a ferramenta de buscar páginas). Esse é exatamente o conteúdo que está no ar. Extraia o objeto entre o primeiro `{` e o último `}`.
+  2. Se a resposta for a página HTML do site em vez do arquivo (o site no ar ainda é de antes do `content.js`), avise: "o site no ar ainda não tem o painel; precisa subir a versão nova pelo computador primeiro". Se a pessoa tiver o arquivo, siga com o passo 3.
+  3. Se o conector do GitHub estiver ligado com acesso a scattowear/scatto-site, leia `content.js` por ele.
+  4. Só se nada disso funcionar, peça pra pessoa enviar ou colar o `content.js`.
+- Lembre que o que está no ar pode estar atrás de mudanças pendentes que ainda não subiram: se a pessoa colar um pedido mais novo, use o dela.
 - O Claude web não consegue gravar no GitHub. Então "aplicar" = entregar o novo `content.js` completo, pronto, num bloco de código ou arquivo.
 - Subir (só com o comando): explique em 3 passos curtos: abrir https://github.com/scattowear/scatto-site/edit/main/content.js, apagar tudo e colar o novo conteúdo, clicar em **Commit changes**. Em 1 ou 2 minutos está no ar.
 - Foto nova: a pessoa envia em https://github.com/scattowear/scatto-site/upload/main/assets/images e o `content.js` aponta pra `assets/images/<nome-do-arquivo>`.
