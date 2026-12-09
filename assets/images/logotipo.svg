@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 286 1912 120" aria-label="SCATTO">
+  <g fill="none" stroke="currentColor" stroke-width="18">
+    <path d="M352 299H173A24 24 0 0 0 149 323A24 24 0 0 0 173 347H320A23 23 0 0 1 343 370A23 23 0 0 1 320 393H140"/>
+    <path d="M705 299H528A24 24 0 0 0 504 323V369A24 24 0 0 0 528 393H705"/>
+    <rect x="1837" y="299" width="186" height="94" rx="38"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M820 402L952 290H968L1098 402H1066L960 314L852 402Z"/>
+    <path d="M1205 290H1390V308H1309V402H1287V308H1205Z"/>
+    <path d="M1517 290H1702V308H1620V402H1598V308H1517Z"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+// Publicação no Cloudflare (Worker "scatto-site", só arquivos estáticos).
+// Cada push na branch main publica o site sozinho pelo Cloudflare Workers Builds.
+{
+  "name": "scatto-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}

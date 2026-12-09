@@ -1,0 +1,9 @@
+# versões antigas do site (ficam só no computador)
+versoes/
+# arquivos temporários de teste
+docs/_shot.html
+.wrangler/
+node_modules/
+Thumbs.db
+desktop.ini
+.DS_Store
