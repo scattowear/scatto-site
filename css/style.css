@@ -747,3 +747,9 @@ html { scroll-padding-top: 96px; }
   @keyframes teesHint { 0%,100% { transform: none; } 50% { transform: translateX(4px); } }
 }
 @media (min-width: 600px) and (max-width: 860px) { .tee { flex-basis: 58%; } }
+
+/* ===== Celular: frase de efeito maior e logo de fundo mais clara ===== */
+@media (max-width: 860px) {
+  .intro__text { font-size: clamp(27px, 7.4vw, 36px); line-height: 1.15; letter-spacing: -.015em; }
+  .intro__mark { opacity: .065; }
+}
