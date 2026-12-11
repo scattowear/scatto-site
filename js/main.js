@@ -129,7 +129,7 @@ function showToast(msg) {
 
 // ----- Celular: camisetas em rolagem lateral -----
 (() => {
-  const count = document.getElementById("teesCount"), bar = document.getElementById("teesBar");
+  const count = document.getElementById("teesCount");
   const cards = [...teesEl.querySelectorAll(".tee")];
   const pad = (n) => String(n).padStart(2, "0");
   const update = () => {
@@ -137,9 +137,6 @@ function showToast(msg) {
     const p = max > 0 ? teesEl.scrollLeft / max : 0;
     const i = Math.round(p * (cards.length - 1));
     count.textContent = `${pad(i + 1)} / ${pad(cards.length)}`;
-    bar.style.width = `${100 / cards.length}%`;
-    bar.style.transform = `translateX(${i * 100}%)`;
-    document.getElementById("teesNav").classList.toggle("is-moved", teesEl.scrollLeft > 8);
   };
   teesEl.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
@@ -378,6 +375,7 @@ if (!reduced) {
   const slices = heroBox.querySelectorAll(".hero__slice");
   let photo = 0;
 
+  const heroTitle = document.querySelector(".hero__title");
   const randomSlices = (maxShift) => slices.forEach((sl) => {
     const top = 10 + Math.random() * 75, h = 2 + Math.random() * 10;
     sl.style.clipPath = `inset(${top}% 0 ${Math.max(0, 100 - top - h)}% 0)`;
@@ -386,10 +384,12 @@ if (!reduced) {
   const glitchOn = (strong) => {
     heroBox.classList.add("is-glitch");
     heroTv.classList.add(strong ? "is-static" : "is-glitch");
+    heroTitle.classList.add(strong ? "is-static" : "is-glitch");
   };
   const glitchOff = () => {
     heroBox.classList.remove("is-glitch");
     heroTv.classList.remove("is-glitch", "is-static");
+    heroTitle.classList.remove("is-glitch", "is-static");
   };
 
   // falha pequena: duas faixas da foto deslizam pro lado por um instante

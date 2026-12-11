@@ -753,3 +753,25 @@ html { scroll-padding-top: 96px; }
   .intro__text { font-size: clamp(27px, 7.4vw, 36px); line-height: 1.15; letter-spacing: -.015em; }
   .intro__mark { opacity: .065; }
 }
+
+/* ===== Celular: só o contador discreto abaixo das camisetas ===== */
+@media (max-width: 860px) {
+  .tees__nav { justify-content: center; margin-top: 16px; }
+  .tees__count { min-width: 0; color: var(--muted); }
+}
+
+/* ===== Título do banner com chiado de TV sutil ===== */
+.hero__title {
+  position: relative;
+  background: repeating-linear-gradient(0deg, #fff 0 2px, rgba(255,255,255,.84) 2px 3px);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero__title.is-glitch { animation: titleGlitch .16s steps(2) 2; }
+.hero__title.is-static { animation: titleGlitch .12s steps(2) 4; }
+@keyframes titleGlitch {
+  0%   { transform: translateX(0); text-shadow: none; }
+  33%  { transform: translateX(-3px) skewX(-4deg); text-shadow: 3px 0 rgba(255,255,255,.28), -3px 0 rgba(0,0,0,.25); }
+  66%  { transform: translateX(2px); text-shadow: -2px 0 rgba(255,255,255,.22), 2px 0 rgba(0,0,0,.2); opacity: .86; }
+  100% { transform: none; text-shadow: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__title.is-glitch, .hero__title.is-static { animation: none; } }
