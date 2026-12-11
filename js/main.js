@@ -127,6 +127,25 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("is-on"), 2400);
 }
 
+// ----- Celular: camisetas em rolagem lateral -----
+(() => {
+  const count = document.getElementById("teesCount"), bar = document.getElementById("teesBar");
+  const cards = [...teesEl.querySelectorAll(".tee")];
+  const pad = (n) => String(n).padStart(2, "0");
+  const update = () => {
+    const max = teesEl.scrollWidth - teesEl.clientWidth;
+    const p = max > 0 ? teesEl.scrollLeft / max : 0;
+    const i = Math.round(p * (cards.length - 1));
+    count.textContent = `${pad(i + 1)} / ${pad(cards.length)}`;
+    bar.style.width = `${100 / cards.length}%`;
+    bar.style.transform = `translateX(${i * 100}%)`;
+    document.getElementById("teesNav").classList.toggle("is-moved", teesEl.scrollLeft > 8);
+  };
+  teesEl.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
 teesEl.addEventListener("click", (e) => {
   const card = e.target.closest(".tee");
   if (!card) return;
