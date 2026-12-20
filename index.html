@@ -140,6 +140,16 @@ body.menu-open .mnav { display: flex; }
 .rail:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
 .rail.is-drag { scroll-snap-type: none; cursor: grabbing; }
 .rail.is-drag a { pointer-events: none; }
+.rail-wrap { position: relative; }
+.rail-side { display: none; }
+@media (hover: hover) and (min-width: 900px) {
+  .rail-side { display: grid; place-items: center; position: absolute; top: calc(var(--card-w, 300px) * 1.25 / 2); z-index: 2; width: 52px; height: 52px; border-radius: 50%; background: rgba(251,250,247,.92); border: 1px solid var(--line); color: var(--ink); transform: translateY(-50%); transition: opacity var(--slow) var(--ease), background var(--slow) var(--ease); }
+  .rail-side:hover { background: var(--white); border-color: var(--ink); }
+  .rail-side svg { width: 20px; height: 20px; }
+  .rail-side--prev { left: -26px; }
+  .rail-side--next { right: -26px; }
+  .rail-side:disabled { opacity: 0; pointer-events: none; }
+}
 .card { flex: 0 0 calc((100% - var(--gap)) / 1.5); scroll-snap-align: start; }
 @media (min-width: 640px) { .card { flex-basis: calc((100% - 2 * var(--gap)) / 2.5); } }
 @media (min-width: 1040px) { .rail { --gap: 20px; } .card { flex-basis: calc((100% - 3 * var(--gap)) / 3.4); } }
@@ -488,7 +498,11 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         </div>
       </div>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por modelo"></div>
-      <div class="rail" id="rail" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Camisetas. Use as setas do teclado para navegar."></div>
+      <div class="rail-wrap">
+        <div class="rail" id="rail" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Camisetas. Use as setas do teclado para navegar."></div>
+        <button class="rail-side rail-side--prev" type="button" data-dir="-1" aria-label="Camiseta anterior" aria-controls="rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+        <button class="rail-side rail-side--next" type="button" data-dir="1" aria-label="Próxima camiseta" aria-controls="rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
       <p class="shop__note">Produtos e preços de exemplo.</p>
     </div>
   </section>
@@ -917,6 +931,19 @@ $("#rail").innerHTML = PRODUTOS.map((m) => {
       <p class="card__color">${v.cor}</p>
     </a>
   </article>`;
+}).join("") + VARIANTES.map((v) => {
+  const m = PRODUTOS.find((x) => x.id === v.modelo);
+  return `
+  <article class="card card--cor" data-modelo="${v.modelo}" data-cor="${v.corId}" aria-label="${v.nome}, ${v.cor}" hidden>
+    <a class="card__link" href="#${v.modelo}/${v.corId}" aria-label="${v.nome}, ${v.cor}, ${reais(v.preco)}" draggable="false">
+      <div class="card__img">${fotoCard(v)}</div>
+    </a>
+    <a class="card__link card__body" href="#${v.modelo}/${v.corId}" tabindex="-1" draggable="false" style="padding-top:18px">
+      <span class="card__badge"${m.colecao ? "" : ' aria-hidden="true"'}>${m.colecao || "&nbsp;"}</span>
+      <div class="card__row"><h3 class="card__name">${v.nome}</h3><span class="card__price">${reais(v.preco)}</span></div>
+      <p class="card__color">${v.cor}</p>
+    </a>
+  </article>`;
 }).join("");
 
 // cor escolhida no card: muda foto, nome da cor e o link da página da peça
@@ -933,7 +960,11 @@ $("#rail").addEventListener("click", (e) => {
 
 function aplicarFiltro() {
   $$(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.filter === filtro));
-  $$(".card").forEach((c) => (c.hidden = filtro !== "todas" && c.dataset.modelo !== filtro));
+  // Todas: um card por modelo. Um modelo: um card por cor desse modelo.
+  $$(".card").forEach((c) => {
+    const porCor = c.classList.contains("card--cor");
+    c.hidden = filtro === "todas" ? porCor : !porCor || c.dataset.modelo !== filtro;
+  });
   rail.scrollTo({ left: 0 });
   setas();
 }
@@ -948,11 +979,14 @@ const passo = () => { const c = $$(".card", rail).find((x) => !x.hidden); return
 const mover = (dir) => rail.scrollBy({ left: dir * passo(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 function setas() {
   const max = rail.scrollWidth - rail.clientWidth - 2;
-  $("#railPrev").disabled = rail.scrollLeft <= 2;
-  $("#railNext").disabled = rail.scrollLeft >= max;
+  $$("#railPrev, .rail-side--prev").forEach((b) => (b.disabled = rail.scrollLeft <= 2));
+  $$("#railNext, .rail-side--next").forEach((b) => (b.disabled = rail.scrollLeft >= max));
+  const c = $$(".card", rail).find((x) => !x.hidden);
+  if (c) rail.parentNode.style.setProperty("--card-w", `${c.getBoundingClientRect().width}px`);
 }
 $("#railPrev").addEventListener("click", () => mover(-1));
 $("#railNext").addEventListener("click", () => mover(1));
+$$(".rail-side").forEach((b) => b.addEventListener("click", () => mover(+b.dataset.dir)));
 rail.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") { e.preventDefault(); mover(1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); mover(-1); }
