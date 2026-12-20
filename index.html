@@ -119,30 +119,47 @@ body.menu-open .mnav { display: flex; }
 .strip__in { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 56px; padding: 0 0 8px; }
 
 /* =========================================================
-   Coleção (vitrine)
+   Camisetas (vitrine)
    ========================================================= */
-.shop__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
-.filters { display: flex; gap: 32px; overflow-x: auto; margin-bottom: 40px; scrollbar-width: none; }
+.shop__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.shop__tools { display: flex; align-items: center; gap: 28px; }
+.rail-nav { display: flex; gap: 4px; }
+.rail-nav button { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); transition: opacity var(--slow) var(--ease); }
+.rail-nav button:disabled { opacity: .25; cursor: default; }
+.rail-nav svg { width: 18px; height: 18px; }
+.filters { display: flex; gap: 28px; overflow-x: auto; margin-bottom: 32px; scrollbar-width: none; }
 .filters::-webkit-scrollbar { display: none; }
 .chip { flex: none; position: relative; min-height: 44px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); transition: color var(--slow) var(--ease); }
 .chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: var(--ink); transform: scaleX(0); transition: transform var(--slow) var(--ease); }
 .chip:hover { color: var(--ink); }
 .chip[aria-pressed="true"] { color: var(--ink); }
 .chip[aria-pressed="true"]::after { transform: scaleX(1); }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 12px; }
-@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 80px 20px; } }
-.card { display: block; }
+/* carrossel: rolagem nativa com encaixe, sem barra visível */
+.rail { --gap: 12px; display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.rail:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
+.rail.is-drag { scroll-snap-type: none; cursor: grabbing; }
+.rail.is-drag a { pointer-events: none; }
+.card { flex: 0 0 calc((100% - var(--gap)) / 1.5); scroll-snap-align: start; }
+@media (min-width: 640px) { .card { flex-basis: calc((100% - 2 * var(--gap)) / 2.5); } }
+@media (min-width: 1040px) { .rail { --gap: 20px; } .card { flex-basis: calc((100% - 3 * var(--gap)) / 3.4); } }
 .card[hidden] { display: none; }
-.card__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.card__link { display: block; }
+.card__img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sand); }
 .card__img .ph { position: absolute; inset: 0; transition: opacity .9s var(--ease); }
 .card__img .ph--worn { opacity: 0; }
-@media (hover: hover) { .card:hover .ph--worn { opacity: 1; } }
-.card__body { padding-top: 18px; }
+@media (hover: hover) { .card__link:hover .ph--worn { opacity: 1; } }
+.card__swatches { display: flex; gap: 0; margin: 10px 0 0 -5px; }
+.card__swatches .swatch { width: 32px; height: 32px; border: 0; }
+.card__swatches .swatch i { width: 14px; height: 14px; transition: box-shadow var(--slow) var(--ease); }
+.card__swatches .swatch[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--ink); }
+.card__body { padding-top: 6px; }
+.card__badge { display: block; margin-bottom: 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 .card__row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .card__name { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; line-height: 1.5; }
 .card__price { font-size: 13px; white-space: nowrap; }
 .card__color { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
-.shop__note { margin-top: 64px; font-size: 12px; color: var(--ink-2); }
+.shop__note { margin-top: 48px; font-size: 12px; color: var(--ink-2); }
 @media (max-width: 639px) { .card__row { flex-direction: column; gap: 2px; } .card__price { order: 3; margin-top: 4px; } }
 
 /* =========================================================
@@ -403,7 +420,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   </div>
 </div>
 
-<a class="sr" href="#colecao">Pular para a coleção</a>
+<a class="sr" href="#colecao">Pular para as camisetas</a>
 
 <!-- ================= MENU ================= -->
 <header class="header" id="header">
@@ -419,7 +436,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       </svg>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#colecao" data-nav="colecao">Coleção</a>
+      <a href="#colecao" data-nav="colecao">Camisetas</a>
       <a href="#comunidade" data-nav="comunidade">Comunidade</a>
       <a href="#sobre" data-nav="sobre">Sobre</a>
     </nav>
@@ -429,7 +446,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     </div>
   </div>
   <nav class="mnav" aria-label="Menu do celular">
-    <a href="#colecao">Coleção</a>
+    <a href="#colecao">Camisetas</a>
     <a href="#comunidade">Comunidade</a>
     <a href="#sobre">Sobre</a>
   </nav>
@@ -461,11 +478,17 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <section id="colecao" class="shop">
     <div class="wrap">
       <div class="shop__head reveal">
-        <h2 class="h2" data-collection>Day One</h2>
-        <button class="link" data-open-sizes>Guia de tamanhos</button>
+        <h2 class="h2">Camisetas</h2>
+        <div class="shop__tools">
+          <button class="link" data-open-sizes>Guia de tamanhos</button>
+          <div class="rail-nav">
+            <button id="railPrev" type="button" aria-label="Camiseta anterior" aria-controls="rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+            <button id="railNext" type="button" aria-label="Próxima camiseta" aria-controls="rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por cor"></div>
-      <div class="grid" id="grid"></div>
+      <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por modelo"></div>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Camisetas. Use as setas do teclado para navegar."></div>
       <p class="shop__note">Produtos e preços de exemplo.</p>
     </div>
   </section>
@@ -627,7 +650,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     <div class="pdp__gallery" id="pdpGallery"></div>
     <div class="pdp__info">
       <div class="pdp__sticky">
-        <span class="label" data-collection>Day One</span>
+        <span class="label" id="pdpBadge" style="text-transform:none"></span>
         <h1 class="pdp__name" id="pdpName"></h1>
         <p class="pdp__color" id="pdpColor"></p>
         <p class="pdp__price price" id="pdpPrice"></p>
@@ -731,33 +754,55 @@ const GRAMATURA = "240 g/m²";                 // entre 220 e 260
 const ENTREGA_TEXTO = "Atendemos Campina Grande e região. Para outras cidades, fale com o nosso atendimento.";
 const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento, com a peça sem uso e com a etiqueta. Fale com o atendimento para combinar.";
 
-// Peças da coleção. Preço sem centavos. Cada peça aparece na vitrine uma vez por cor.
-const MODELOS = [
+// =========================================================
+// CAMISETAS: um item por modelo. É só editar aqui.
+//   modelo: código que aparece no site (TEE 01)
+//   nome: nome do modelo (ESSENTIAL). Vazio mostra só o código.
+//   preco: sem centavos
+//   colecao: selo discreto no card ("Day One") ou "" para nenhum
+//   cores: a primeira vem selecionada. hex é a bolinha; foto é a foto
+//          de frente daquela cor ("" mostra o espaço provisório).
+// EXEMPLO: nomes, preços e cores abaixo são provisórios.
+// =========================================================
+const PRETO    = { nome: "Preto lavado", hex: "#2E2C2A" };
+const OFFWHITE = { nome: "Off-white",    hex: "#EEEAE2" };
+const AREIA    = { nome: "Areia",        hex: "#D6CBB8" };
+const MUSGO    = { nome: "Verde-musgo",  hex: "#4F5B3A" };
+
+const PRODUTOS = [
   {
-    id: "tee-01", nome: "TEE 01", preco: 159,
-    cores: ["preto", "offwhite", "areia"],
-    descricao: "A camiseta base da coleção. Algodão pesado, caimento amplo e um logo pequeno no peito, para usar do começo ao fim do dia.",
+    id: "tee-01", modelo: "TEE 01", nome: "ESSENTIAL", preco: 159, colecao: "Day One",
+    descricao: "A camiseta base. Algodão pesado, caimento amplo e um logo pequeno no peito, para usar do começo ao fim do dia.",
+    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" }, { ...AREIA, foto: "" } ],
   },
   {
-    id: "tee-02", nome: "TEE 02 — DETALHE COSTAS", preco: 179,
-    cores: ["preto", "musgo"],
+    id: "tee-02", modelo: "TEE 02", nome: "BACK DETAIL", preco: 179, colecao: "Day One",
     descricao: "O mesmo corte da TEE 01, com um detalhe discreto nas costas. Algodão pesado e acabamento revisado peça a peça.",
+    cores: [ { ...PRETO, foto: "" }, { ...AREIA, foto: "" }, { ...MUSGO, foto: "" } ],
   },
-];
-const CORES = [
-  { id: "todas",    nome: "Todas" },
-  { id: "preto",    nome: "Preto lavado", tom: "#2E2C2A" },
-  { id: "offwhite", nome: "Off-white",    tom: "#EEEAE2" },
-  { id: "areia",    nome: "Areia",        tom: "#D6CBB8" },
-  { id: "musgo",    nome: "Verde-musgo",  tom: "#4F5B3A" },
+  {
+    id: "tee-03", modelo: "TEE 03", nome: "", preco: 169, colecao: "",          // EXEMPLO: preencher nome, preço e descrição
+    descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
+    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" } ],
+  },
+  {
+    id: "tee-04", modelo: "TEE 04", nome: "", preco: 169, colecao: "",          // EXEMPLO
+    descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
+    cores: [ { ...OFFWHITE, foto: "" }, { ...AREIA, foto: "" } ],
+  },
+  {
+    id: "tee-05", modelo: "TEE 05", nome: "", preco: 179, colecao: "",          // EXEMPLO
+    descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
+    cores: [ { ...PRETO, foto: "" }, { ...MUSGO, foto: "" } ],
+  },
 ];
 const TAMANHOS = ["P", "M", "G", "GG"];
 
 // Guia de tamanhos (cm): [largura do peito, comprimento]
 const MEDIDAS = { P: [56, 70], M: [58, 72], G: [61, 74], GG: [64, 76] };
 
-// Fotos reais: quando tiver, preencha o caminho de cada uma. Vazio mostra o espaço provisório.
-// Ex.: "tee-01-preto": { frente: "assets/fotos/tee-01-preto-frente.jpg", vestida: "assets/fotos/tee-01-preto-vestida.jpg" }
+// Demais fotos da página da peça (opcional). A chave é modelo-cor.
+// Ex.: "tee-01-preto-lavado": { costas: "assets/fotos/tee-01-preto-costas.jpg", vestida: "assets/fotos/tee-01-preto-vestida.jpg" }
 const FOTOS = {};
 const GALERIA = [
   ["frente", "frente, fundo claro"],
@@ -791,9 +836,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reais = (v) => `R$ ${Math.round(v).toLocaleString("pt-BR")}`;
 const waLink = (msg) => `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
-const corDe = (corId) => CORES.find((c) => c.id === corId) || {};
-const tomDe = (corId) => corDe(corId).tom || "#DCD4C6";
-const corEscura = (corId) => corId === "preto" || corId === "musgo";
+const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const corEscura = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8 & 255) * 587) + (n & 255) * 114) / 1000 < 120; };
+const nomeDe = (m) => (m.nome ? `${m.modelo} · ${m.nome}` : m.modelo);
 let toastTimer;
 function aviso(msg) {
   const t = $("#toast");
@@ -801,14 +846,16 @@ function aviso(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2400);
 }
 
-// Uma linha por peça e cor (é o que vai para o pedido)
-const PRODUTOS = MODELOS.flatMap((m) => m.cores.map((c) => ({
-  id: `${m.id}-${c}`, modelo: m.id, nome: m.nome, cor: corDe(c).nome, corId: c, preco: m.preco,
+// Uma linha por modelo e cor (é o que vai para o pedido)
+const VARIANTES = PRODUTOS.flatMap((m) => m.cores.map((c) => ({
+  id: `${m.id}-${slug(c.nome)}`, modelo: m.id, nome: nomeDe(m), cor: c.nome, corId: slug(c.nome), hex: c.hex, foto: c.foto, preco: m.preco,
 })));
+const variante = (modeloId, corId) => VARIANTES.find((v) => v.modelo === modeloId && v.corId === corId);
 
 // Foto real (com carregamento preguiçoso) ou espaço provisório com legenda
 function midia(produtoId, slot, legenda, classe = "", fundo = "") {
-  const src = (FOTOS[produtoId] || {})[slot];
+  const v = VARIANTES.find((x) => x.id === produtoId);
+  const src = (FOTOS[produtoId] || {})[slot] || (slot === "frente" && v && v.foto) || "";
   const style = fundo ? ` style="background:${fundo}"` : "";
   if (src) return `<div class="ph ${classe}"${style}><img src="${src}" alt="${legenda}" loading="lazy" decoding="async" width="1200" height="1500"></div>`;
   return `<div class="ph ${classe}"${style} role="img" aria-label="Foto provisória: ${legenda}"><span class="ph__cap">Foto: ${legenda}</span></div>`;
@@ -847,29 +894,95 @@ if (MOSTRAR_ROLES) {
    Vitrine: imagem, nome, cor e preço
    ========================================================= */
 let filtro = "todas";
-$("#filters").innerHTML = CORES.map((c) =>
-  `<button class="chip" data-filter="${c.id}" aria-pressed="${c.id === "todas"}">${c.nome}</button>`).join("");
+$("#filters").innerHTML = [`<button class="chip" data-filter="todas" aria-pressed="true">Todas</button>`]
+  .concat(PRODUTOS.map((m) => `<button class="chip" data-filter="${m.id}" aria-pressed="false">${m.modelo}</button>`)).join("");
 
-$("#grid").innerHTML = PRODUTOS.map((p) => `
-  <a class="card reveal" href="#${p.modelo}/${p.corId}" data-cor="${p.corId}" aria-label="${p.nome}, ${p.cor}, ${reais(p.preco)}">
-    <div class="card__img">
-      ${midia(p.id, "frente", `${p.nome.toLowerCase()} ${p.cor.toLowerCase()}, frente, fundo claro`, corEscura(p.corId) ? "ph--dark" : "", tomDe(p.corId))}
-      ${midia(p.id, "vestida", `${p.cor.toLowerCase()} vestida, no dia a dia`, "ph--worn", "#D9D1C3")}
+function fotoCard(v) {
+  return `${midia(v.id, "frente", `${v.nome}, ${v.cor.toLowerCase()}, frente`, corEscura(v.hex) ? "ph--dark" : "", v.hex)}
+      ${midia(v.id, "vestida", `${v.nome}, ${v.cor.toLowerCase()}, vestida`, "ph--worn", "#D9D1C3")}`;
+}
+$("#rail").innerHTML = PRODUTOS.map((m) => {
+  const v = variante(m.id, slug(m.cores[0].nome));
+  return `
+  <article class="card" data-modelo="${m.id}" aria-label="${nomeDe(m)}">
+    <a class="card__link" href="#${m.id}/${v.corId}" aria-label="${nomeDe(m)}, ${v.cor}, ${reais(m.preco)}" draggable="false">
+      <div class="card__img">${fotoCard(v)}</div>
+    </a>
+    <div class="card__swatches" role="group" aria-label="Cor">
+      ${m.cores.map((c, i) => `<button class="swatch" type="button" data-cor="${slug(c.nome)}" aria-pressed="${i === 0}" aria-label="${c.nome}" title="${c.nome}"><i style="background:${c.hex}"></i></button>`).join("")}
     </div>
-    <div class="card__body">
-      <div class="card__row"><h3 class="card__name">${p.nome}</h3><span class="card__price">${reais(p.preco)}</span></div>
-      <p class="card__color">${p.cor}</p>
-    </div>
-  </a>`).join("");
+    <a class="card__link card__body" href="#${m.id}/${v.corId}" tabindex="-1" draggable="false">
+      <span class="card__badge"${m.colecao ? "" : ' aria-hidden="true"'}>${m.colecao || "&nbsp;"}</span>
+      <div class="card__row"><h3 class="card__name">${nomeDe(m)}</h3><span class="card__price">${reais(m.preco)}</span></div>
+      <p class="card__color">${v.cor}</p>
+    </a>
+  </article>`;
+}).join("");
+
+// cor escolhida no card: muda foto, nome da cor e o link da página da peça
+$("#rail").addEventListener("click", (e) => {
+  const b = e.target.closest(".swatch"); if (!b) return;
+  const card = b.closest(".card");
+  const v = variante(card.dataset.modelo, b.dataset.cor);
+  $$(".swatch", card).forEach((x) => x.setAttribute("aria-pressed", x === b));
+  $(".card__img", card).innerHTML = fotoCard(v);
+  $(".card__color", card).textContent = v.cor;
+  $$(".card__link", card).forEach((a) => (a.href = `#${v.modelo}/${v.corId}`));
+  $(".card__link", card).setAttribute("aria-label", `${v.nome}, ${v.cor}, ${reais(v.preco)}`);
+});
 
 function aplicarFiltro() {
   $$(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.filter === filtro));
-  $$(".card").forEach((c) => (c.hidden = filtro !== "todas" && c.dataset.cor !== filtro));
+  $$(".card").forEach((c) => (c.hidden = filtro !== "todas" && c.dataset.modelo !== filtro));
+  rail.scrollTo({ left: 0 });
+  setas();
 }
 $("#filters").addEventListener("click", (e) => {
   const b = e.target.closest("[data-filter]"); if (!b) return;
   filtro = b.dataset.filter; aplicarFiltro();
 });
+
+// carrossel: setas, teclado e arrastar com o mouse (sem rolagem automática)
+const rail = $("#rail");
+const passo = () => { const c = $$(".card", rail).find((x) => !x.hidden); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : rail.clientWidth; };
+const mover = (dir) => rail.scrollBy({ left: dir * passo(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+function setas() {
+  const max = rail.scrollWidth - rail.clientWidth - 2;
+  $("#railPrev").disabled = rail.scrollLeft <= 2;
+  $("#railNext").disabled = rail.scrollLeft >= max;
+}
+$("#railPrev").addEventListener("click", () => mover(-1));
+$("#railNext").addEventListener("click", () => mover(1));
+rail.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") { e.preventDefault(); mover(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); mover(-1); }
+});
+rail.addEventListener("scroll", setas, { passive: true });
+rail.addEventListener("click", (e) => { if (rail.dataset.arrastou) { e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener("resize", setas);
+let arraste = null;
+rail.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(".swatch")) return;
+  arraste = { x: e.clientX, left: rail.scrollLeft, moveu: false };
+});
+addEventListener("pointermove", (e) => {
+  if (!arraste) return;
+  const dx = e.clientX - arraste.x;
+  if (!arraste.moveu && Math.abs(dx) < 6) return;
+  if (!arraste.moveu) { arraste.moveu = true; rail.classList.add("is-drag"); }
+  rail.scrollLeft = arraste.left - dx;
+});
+addEventListener("pointerup", () => {
+  if (!arraste) return;
+  const moveu = arraste.moveu; arraste = null;
+  if (!moveu) return;
+  const l = rail.scrollLeft, p = passo();
+  rail.classList.remove("is-drag");
+  rail.dataset.arrastou = "1"; setTimeout(() => delete rail.dataset.arrastou, 0);
+  rail.scrollLeft = l;
+  rail.scrollTo({ left: Math.round(l / p) * p, behavior: "smooth" });
+});
+setas();
 
 /* =========================================================
    Página da peça (#tee-01/preto)
@@ -880,22 +993,24 @@ let tamanhoEscolhido = "";
 let veioDaLoja = false;
 
 function lerHash() {
-  const m = location.hash.match(/^#(tee-\d+)\/([a-z]+)$/);
+  const m = location.hash.match(/^#(tee-\d+)\/([a-z0-9-]+)$/);
   if (!m) return null;
-  return PRODUTOS.find((p) => p.modelo === m[1] && p.corId === m[2]) || PRODUTOS.find((p) => p.modelo === m[1]) || null;
+  return variante(m[1], m[2]) || VARIANTES.find((p) => p.modelo === m[1]) || null;
 }
 function renderPdp(p) {
-  const modelo = MODELOS.find((m) => m.id === p.modelo);
+  const modelo = PRODUTOS.find((m) => m.id === p.modelo);
   if (!atual || atual.id !== p.id) tamanhoEscolhido = atual && atual.modelo === p.modelo ? tamanhoEscolhido : "";
   atual = p;
   $("#pdpGallery").innerHTML = GALERIA.map(([slot, legenda], i) =>
-    midia(p.id, slot, `${p.nome.toLowerCase()} ${p.cor.toLowerCase()}, ${legenda}`, i < 2 && corEscura(p.corId) ? "ph--dark" : "", i < 2 ? tomDe(p.corId) : ["#DDD6CA", "#D7CFC2", "#D9D1C3"][i - 2])).join("");
+    midia(p.id, slot, `${p.nome}, ${p.cor.toLowerCase()}, ${legenda}`, i < 2 && corEscura(p.hex) ? "ph--dark" : "", i < 2 ? p.hex : ["#DDD6CA", "#D7CFC2", "#D9D1C3"][i - 2])).join("");
+  $("#pdpBadge").textContent = modelo.colecao;
+  $("#pdpBadge").hidden = !modelo.colecao;
   $("#pdpName").textContent = p.nome;
   $("#pdpColor").textContent = p.cor;
   $("#pdpPrice").textContent = reais(p.preco);
   $("#pdpDesc").textContent = modelo.descricao;
   $("#pdpColors").innerHTML = modelo.cores.map((c) =>
-    `<button class="swatch" data-cor="${c}" aria-pressed="${c === p.corId}" aria-label="${corDe(c).nome}" title="${corDe(c).nome}"><i style="background:${tomDe(c)}"></i></button>`).join("");
+    `<button class="swatch" data-cor="${slug(c.nome)}" aria-pressed="${slug(c.nome) === p.corId}" aria-label="${c.nome}" title="${c.nome}"><i style="background:${c.hex}"></i></button>`).join("");
   $("#pdpSizes").innerHTML = TAMANHOS.map((t) =>
     `<button class="size" data-size="${t}" aria-pressed="${t === tamanhoEscolhido}">${t}</button>`).join("");
   document.title = `${p.nome} · ${p.cor} — Scatto`;
@@ -936,8 +1051,9 @@ $("#pdpBack").addEventListener("click", () => {
   else { history.replaceState(null, "", "#colecao"); rotear(); $("#colecao").scrollIntoView(); }
 });
 $("#pdpNext").addEventListener("click", () => {
-  const i = PRODUTOS.findIndex((x) => x.id === atual.id);
-  const prox = PRODUTOS[(i + 1) % PRODUTOS.length];
+  const i = PRODUTOS.findIndex((x) => x.id === atual.modelo);
+  const pm = PRODUTOS[(i + 1) % PRODUTOS.length];
+  const prox = variante(pm.id, slug(pm.cores[0].nome));
   history.replaceState(null, "", `#${prox.modelo}/${prox.corId}`);
   tamanhoEscolhido = "";
   abrirPdp(prox);
@@ -964,7 +1080,7 @@ $("#pdpAdd").addEventListener("click", () => {
    ========================================================= */
 let pedido = [];
 try { pedido = JSON.parse(localStorage.getItem("scatto-pedido")) || []; } catch (err) { pedido = []; }
-pedido = pedido.filter((i) => PRODUTOS.some((p) => p.id === i.id));
+pedido = pedido.filter((i) => VARIANTES.some((p) => p.id === i.id));
 
 function salvar() { try { localStorage.setItem("scatto-pedido", JSON.stringify(pedido)); } catch (e) {} renderPedido(); }
 function adicionar(id, tamanho) {
@@ -972,7 +1088,7 @@ function adicionar(id, tamanho) {
   if (ex) ex.qtd += 1; else pedido.push({ id, tamanho, qtd: 1 });
   salvar();
 }
-const totalDe = (itens) => itens.reduce((s, i) => s + PRODUTOS.find((p) => p.id === i.id).preco * i.qtd, 0);
+const totalDe = (itens) => itens.reduce((s, i) => s + VARIANTES.find((p) => p.id === i.id).preco * i.qtd, 0);
 
 function renderPedido() {
   const n = pedido.reduce((s, i) => s + i.qtd, 0);
@@ -984,9 +1100,9 @@ function renderPedido() {
     return;
   }
   $("#orderBody").innerHTML = pedido.map((i, k) => {
-    const p = PRODUTOS.find((x) => x.id === i.id);
+    const p = VARIANTES.find((x) => x.id === i.id);
     return `<div class="item">
-      <div class="item__img ph" style="background:${tomDe(p.corId)}" aria-hidden="true"></div>
+      <div class="item__img ph" style="background:${p.hex}" aria-hidden="true"></div>
       <div>
         <div class="item__name">${p.nome}</div>
         <div class="item__meta">${p.cor} · ${i.tamanho}</div>
@@ -1025,7 +1141,7 @@ $("#finish").addEventListener("click", () => finalizarPedido(pedido));
    --------------------------------------------------------- */
 function mensagemDoPedido(itens) {
   const linhas = itens.map((i) => {
-    const p = PRODUTOS.find((x) => x.id === i.id);
+    const p = VARIANTES.find((x) => x.id === i.id);
     return `- Scatto ${p.nome} · ${p.cor} · ${i.tamanho} · ${i.qtd} un. · ${reais(p.preco * i.qtd)}`;
   });
   return ["Olá, Scatto. Gostaria de finalizar o pedido abaixo:", ...linhas, `Subtotal: ${reais(totalDe(itens))}`, "Nome: "].join("\n");
