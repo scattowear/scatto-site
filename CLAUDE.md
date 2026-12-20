@@ -23,6 +23,7 @@ O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adapta
 ## Regras de marca (seguir sempre)
 
 - "Treino", "academia", "pós-treino" no máximo 1 ou 2 vezes no site e nunca em títulos. Textos falam de dia, rotina, rua, cidade, conforto, presença.
+- A coleção atual se chama "Day One" (constante NOME_COLECAO), sempre com essa grafia e sem "Coleção" antes.
 - Vocabulário: nunca a palavra "drop" (use "coleção"). Nada de escassez ou exclusividade ("esgotado", "últimas peças", "limitada", "sem reposição", contagem regressiva). "Premium", nunca "luxo".
 - A noite só aparece como parte do dia (ex.: barzinho às 20h), nunca como estética noturna. Sem madrugada, São Paulo, câmera/REC, vermelho. O nome "scatto" (o disparo, o arranque) só de forma sutil.
 - Só camisetas oversized de algodão nesta fase. Não prometer performance (algodão não é técnico).
