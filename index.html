@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scatto · Camisetas oversized feitas sob encomenda em Campina Grande</title>
-<meta name="description" content="Scatto: streetwear premium para o dia inteiro. Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande, PB.">
+<title>Scatto · Camisetas oversized premium · Campina Grande, PB</title>
+<meta name="description" content="Scatto: streetwear premium para o dia inteiro. Camisetas oversized de algodão pesado, feitas em Campina Grande, PB.">
 <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,8 +147,6 @@ body.menu-open .mnav { display: flex; }
 .size:hover { border-color: var(--ink); }
 .size[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .card__add { width: 100%; }
-.card__solo { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 13px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); transition: color .2s; }
-.card__solo:hover { color: var(--accent); text-decoration-color: currentColor; }
 .shop__note { margin-top: 36px; font-size: 13px; color: var(--ink-2); }
 
 /* =========================================================
@@ -161,20 +159,6 @@ body.menu-open .mnav { display: flex; }
 .specs li { display: grid; grid-template-columns: minmax(110px, 32%) 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(22,22,22,.15); font-size: 15px; }
 .specs li span:first-child { color: var(--ink-2); }
 @media (min-width: 900px) { .piece__grid { grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; } }
-
-/* =========================================================
-   Como comprar
-   ========================================================= */
-.steps { list-style: none; display: grid; margin: 40px 0 44px; border-top: 1px solid var(--line); }
-.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-.steps__n { font-family: var(--serif); font-size: 48px; line-height: .9; color: var(--accent); }
-.steps h3 { font-size: 17px; font-weight: 500; }
-.steps p { font-size: 15px; color: var(--ink-2); margin-top: 4px; }
-@media (min-width: 900px) {
-  .steps { grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 0; }
-  .steps li { grid-template-columns: 1fr; align-content: start; border-bottom: 0; border-top: 1px solid var(--line); padding-top: 28px; }
-  .steps__n { font-size: 64px; margin-bottom: 18px; }
-}
 
 /* =========================================================
    Manifesto (seção escura)
@@ -226,6 +210,21 @@ body.menu-open .mnav { display: flex; }
 @media (min-width: 640px) { .list__form { flex-direction: row; } .list__form input { flex: 1; } }
 
 /* =========================================================
+   Atendimento
+   ========================================================= */
+.help__grid { display: grid; gap: 28px; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 14px 0; font-size: 16px; font-weight: 500; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: 1; color: var(--ink-2); transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { padding: 0 0 20px; max-width: 560px; font-size: 15px; color: var(--ink-2); }
+.inline-link { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+.help__link { display: inline-flex; align-items: center; margin-top: 26px; }
+@media (min-width: 900px) { .help__grid { grid-template-columns: 1fr 2fr; gap: 64px; } }
+
+/* =========================================================
    Rodapé
    ========================================================= */
 .footer { padding: 56px 0 36px; }
@@ -265,9 +264,10 @@ body.order-open .panel { transform: none; visibility: visible; transition: trans
 .panel__empty .btn { margin-top: 20px; color: var(--ink); }
 .panel__foot { padding: 20px 24px 24px; border-top: 1px solid var(--line); }
 .panel__foot[hidden] { display: none; }
-.total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; margin-bottom: 14px; }
+.total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; margin-bottom: 10px; }
 .panel__foot .btn { width: 100%; }
-.panel__fine { margin-top: 12px; font-size: 12.5px; color: var(--ink-2); text-align: center; }
+.panel__info { font-size: 13px; color: var(--ink-2); margin: -4px 0 14px; }
+.panel__fine { margin-bottom: 14px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 
 /* guia de tamanhos */
 .dialog { position: fixed; inset: 0; z-index: 50; display: grid; place-items: end center; background: rgba(22,22,22,.35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
@@ -352,7 +352,6 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#colecao" data-nav="colecao">Coleção</a>
-      <a href="#como-comprar" data-nav="como-comprar">Como comprar</a>
       <a href="#comunidade" data-nav="comunidade">Comunidade</a>
       <a href="#sobre" data-nav="sobre">Sobre</a>
     </nav>
@@ -363,7 +362,6 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   </div>
   <nav class="mnav" aria-label="Menu do celular">
     <a href="#colecao">Coleção</a>
-    <a href="#como-comprar">Como comprar</a>
     <a href="#comunidade">Comunidade</a>
     <a href="#sobre">Sobre</a>
   </nav>
@@ -377,10 +375,9 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="hero__text reveal">
         <span class="eyebrow" data-collection>Coleção 01</span>
         <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
-        <p class="lead">Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande. Do primeiro compromisso ao último.</p>
+        <p class="lead">Camisetas oversized de algodão pesado, feitas em Campina Grande. Do primeiro compromisso ao último.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#colecao">Ver a coleção</a>
-          <a class="btn btn--line" href="#" data-wa="geral" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
       <div class="hero__img ph reveal" role="img" aria-label="Foto provisória: pessoa de camiseta oversized num café de rua, de manhã">
@@ -391,7 +388,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 
   <!-- ================= FAIXA ================= -->
   <div class="strip">
-    <div class="wrap strip__in"><span data-collection>Coleção 01</span><span>Feita sob encomenda</span><span>Campina Grande, PB</span><span>Pedidos pelo WhatsApp</span></div>
+    <div class="wrap strip__in"><span data-collection>Coleção 01</span><span>Algodão 100%</span><span>Campina Grande, PB</span></div>
   </div>
 
   <!-- ================= VITRINE ================= -->
@@ -419,20 +416,9 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="reveal">
         <span class="eyebrow">A peça</span>
         <h2 class="h2" style="margin-top:12px">Feita com cuidado,<br>do fio à gola.</h2>
+        <p class="lead" style="margin-top:16px">Cada peça é produzida após o seu pedido, com acabamento revisado uma a uma.</p>
         <ul class="specs" id="specs"></ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= COMO COMPRAR ================= -->
-  <section id="como-comprar">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="eyebrow">Como comprar</span>
-        <h2 class="h2" style="margin-top:12px">Simples, do pedido à entrega.</h2>
-      </div>
-      <ol class="steps reveal" id="steps"></ol>
-      <button class="btn btn--solid reveal" id="ctaOrder">Fazer meu pedido</button>
     </div>
   </section>
 
@@ -501,11 +487,31 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <span class="eyebrow">Lista Scatto</span>
       <h2 class="h2">Entre na lista e saiba primeiro das novas coleções e dos próximos rolês.</h2>
       <form class="list__form" id="listForm">
-        <label class="sr" for="listInput">Seu e-mail ou WhatsApp</label>
-        <input id="listInput" type="text" placeholder="Seu e-mail ou WhatsApp" required>
+        <label class="sr" for="listInput">Seu e-mail ou celular</label>
+        <input id="listInput" type="text" placeholder="Seu e-mail ou celular" required>
         <button class="btn btn--solid" type="submit">Entrar na lista</button>
       </form>
       <p class="list__fine">Só avisos de coleção e de rolês. Nada mais.</p>
+    </div>
+  </section>
+
+  <!-- ================= ATENDIMENTO ================= -->
+  <section class="help" id="atendimento">
+    <div class="wrap help__grid">
+      <div class="reveal">
+        <span class="eyebrow">Atendimento</span>
+        <h2 class="h2" style="margin-top:12px">Ficou alguma dúvida?</h2>
+      </div>
+      <div class="reveal">
+        <div class="faq">
+          <details><summary>Como finalizo meu pedido?</summary><p>Monte seu pedido no site e clique em Finalizar pedido. Nosso atendimento confirma tamanho, pagamento e entrega com você.</p></details>
+          <details><summary>Qual o prazo?</summary><p id="faqPrazo"></p></details>
+          <details><summary>Vocês entregam onde?</summary><p>No momento, entregamos em Campina Grande.</p></details>
+          <details><summary>Como escolho o tamanho?</summary><p>Veja as medidas de cada tamanho no <button class="inline-link" data-open-sizes>guia de tamanhos</button>.</p></details>
+          <details id="faq-trocas"><summary>Posso trocar?</summary><p id="faqTrocas"></p></details>
+        </div>
+        <a class="link help__link" href="#" data-wa="atendimento" target="_blank" rel="noopener">Falar com o atendimento</a>
+      </div>
     </div>
   </section>
 
@@ -518,9 +524,8 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div><svg class="mark footer__mark" viewBox="404 296 726 424" fill="currentColor" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg><p class="footer__sum" id="footerSum"></p></div>
       <nav class="footer__links" aria-label="Rodapé">
         <a href="https://instagram.com/scattowear" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" data-wa="geral" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#como-comprar">Como comprar</a>
-        <a href="#" data-wa="trocas" target="_blank" rel="noopener">Trocas</a>
+        <a href="#atendimento">Atendimento</a>
+        <a href="#faq-trocas" data-faq="faq-trocas">Trocas</a>
         <button data-open-sizes>Guia de tamanhos</button>
       </nav>
     </div>
@@ -537,12 +542,13 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   </div>
   <div class="panel__body" id="orderBody"></div>
   <div class="panel__foot" id="orderFoot">
-    <div class="total"><span>Total</span><span id="orderTotal">R$ 0</span></div>
+    <div class="total"><span>Subtotal</span><span id="orderTotal">R$ 0</span></div>
+    <p class="panel__info" id="orderInfo"></p>
+    <p class="panel__fine">Seu pedido é finalizado com o nosso atendimento personalizado, que confirma tamanho, pagamento e entrega com você.</p>
     <button class="btn btn--solid" id="finish">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
-      Finalizar pelo WhatsApp
+      Finalizar pedido
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h13M13 6l6 6-6 6"/></svg>
     </button>
-    <p class="panel__fine" id="orderFine"></p>
   </div>
 </aside>
 
@@ -557,7 +563,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <thead><tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th></tr></thead>
       <tbody id="sizeRows"></tbody>
     </table>
-    <p class="dialog__fine">Medidas em centímetros, com a peça estendida. A modelagem já é ampla: na dúvida entre dois tamanhos, fale com a gente pelo WhatsApp.</p>
+    <p class="dialog__fine">Medidas em centímetros, com a peça estendida. A modelagem já é ampla: na dúvida entre dois tamanhos, fale com o nosso atendimento.</p>
   </div>
 </div>
 
@@ -576,7 +582,8 @@ const WHATSAPP_NUMERO = "558393706021";      // só números: 55 + DDD + número
 const NOME_COLECAO = "Coleção 01";
 const PRAZO_PRODUCAO_DIAS = 7;                // dias úteis para produzir a peça
 const GRAMATURA = "240 g/m²";                 // entre 220 e 260
-const ENTREGA_TEXTO = "Entrega em Campina Grande, com taxa combinada na conversa, ou retirada em local combinado.";
+const ENTREGA_TEXTO = "Entrega em Campina Grande.";
+const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento, com a peça sem uso e com a etiqueta. Fale com o atendimento para combinar.";
 
 // Produtos da coleção (um item por combinação de peça e cor)
 const PRODUTOS = [
@@ -606,7 +613,6 @@ const FICHA = [
   ["Gola", "Canelada e firme"],
   ["Corte", "Oversized, ombro caído"],
   ["Marca", "Logo pequeno na frente, detalhe nas costas"],
-  ["Produção", "Sob encomenda, depois do seu pedido"],
 ];
 
 // Rolês Scatto (exemplos)
@@ -635,21 +641,16 @@ function aviso(msg) {
 /* textos que dependem da configuração */
 $$("[data-collection]").forEach((el) => (el.textContent = NOME_COLECAO));
 const MSG = {
-  geral: "Olá, Scatto! Quero falar sobre as camisetas.",
-  trocas: "Olá, Scatto! Quero saber como funcionam as trocas.",
+  atendimento: "Olá, Scatto. Gostaria de falar com o atendimento.",
 };
 $$("[data-wa]").forEach((a) => (a.href = waLink(MSG[a.dataset.wa])));
 
 $("#specs").innerHTML = FICHA.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-const PASSOS = [
-  ["Escolha", "Escolha a peça, a cor e o tamanho."],
-  ["Finalize pelo WhatsApp", "Envie o pedido pelo WhatsApp. A gente confirma tudo com você."],
-  ["Produção sob encomenda", `Sua camiseta é produzida sob encomenda em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`],
-  ["Entrega", ENTREGA_TEXTO],
-];
-$("#steps").innerHTML = PASSOS.map(([t, d], i) => `<li><span class="steps__n">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("");
-$("#footerSum").textContent = `Pedidos pelo WhatsApp. Produção sob encomenda em até ${PRAZO_PRODUCAO_DIAS} dias úteis. ${ENTREGA_TEXTO}`;
-$("#orderFine").textContent = `Você confirma os detalhes na conversa. Produção em até ${PRAZO_PRODUCAO_DIAS} dias úteis depois do pedido.`;
+$("#footerSum").textContent = `Camisetas oversized premium, feitas em Campina Grande. ${ENTREGA_TEXTO}`;
+$("#orderInfo").textContent = `Produção em até ${PRAZO_PRODUCAO_DIAS} dias úteis. ${ENTREGA_TEXTO}`;
+$("#faqPrazo").textContent = `Cada peça é produzida após o pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`;
+$("#faqTrocas").textContent = TROCAS_TEXTO;
+$$("[data-faq]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.faq); if (d) d.open = true; }));
 $("#sizeRows").innerHTML = TAMANHOS.map((t) => `<tr><td><b>${t}</b></td><td>${MEDIDAS[t][0]} cm</td><td>${MEDIDAS[t][1]} cm</td></tr>`).join("");
 $("#roles").innerHTML = ROLES.map((r) => `
   <li class="role">
@@ -677,7 +678,6 @@ $("#grid").innerHTML = PRODUTOS.map((p) => `
       <div class="card__color"><i style="background:${tomDe(p.corId)}"></i>${p.cor} · ${p.detalhe}</div>
       <div class="sizes" role="group" aria-label="Tamanho">${TAMANHOS.map((t) => `<button class="size" data-size="${t}" aria-pressed="false">${t}</button>`).join("")}</div>
       <button class="btn btn--solid card__add" data-add>Adicionar ao pedido</button>
-      <a class="card__solo" href="#" data-solo>Pedir só esta pelo WhatsApp</a>
     </div>
   </article>`).join("");
 
@@ -707,13 +707,6 @@ $("#grid").addEventListener("click", (e) => {
     adicionar(p.id, t);
     aviso(`${p.nome}, ${p.cor}, ${t}: no seu pedido.`);
     return;
-  }
-
-  if (e.target.closest("[data-solo]")) {
-    e.preventDefault();
-    const t = tamanhoDe(card);
-    if (!t) { aviso("Escolha um tamanho primeiro."); $(".size", card).focus(); return; }
-    finalizarPedido([{ id: p.id, tamanho: t, qtd: 1 }]);
   }
 });
 $("#grid").addEventListener("keydown", (e) => {
@@ -778,28 +771,24 @@ function fecharPedido() { document.body.classList.remove("order-open"); if (ulti
 $("#openOrder").addEventListener("click", abrirPedido);
 $("#closeOrder").addEventListener("click", fecharPedido);
 $("#shade").addEventListener("click", fecharPedido);
-$("#ctaOrder").addEventListener("click", () => {
-  if (pedido.length) abrirPedido();
-  else { $("#colecao").scrollIntoView(); aviso("Escolha suas peças na coleção."); }
-});
 $("#finish").addEventListener("click", () => finalizarPedido(pedido));
 
 /* ---------------------------------------------------------
    Finalização do pedido.
-   Hoje abre o WhatsApp com o pedido escrito. Para ligar um
+   Hoje abre o atendimento (WhatsApp) com o pedido escrito. Para ligar um
    checkout de verdade no futuro, troque só esta função.
    --------------------------------------------------------- */
 function mensagemDoPedido(itens) {
   const linhas = itens.map((i) => {
     const p = PRODUTOS.find((x) => x.id === i.id);
-    return `- ${i.qtd}x ${p.nome}, ${p.cor}, tamanho ${i.tamanho}, ${reais(p.preco * i.qtd)}`;
+    return `- ${p.nome} · ${p.cor} · ${i.tamanho} · ${i.qtd} un. · ${reais(p.preco * i.qtd)}`;
   });
-  return ["Olá, Scatto! Quero fazer este pedido:", ...linhas, `Total: ${reais(totalDe(itens))}`, "Meu nome: "].join("\n");
+  return ["Olá, Scatto. Gostaria de finalizar o pedido abaixo:", ...linhas, `Subtotal: ${reais(totalDe(itens))}`, "Nome: "].join("\n");
 }
 function finalizarPedido(itens) {
   if (!itens.length) return;
   window.open(waLink(mensagemDoPedido(itens)), "_blank", "noopener");
-  aviso("Abrindo o WhatsApp com o seu pedido.");
+  aviso("Abrindo o atendimento para finalizar seu pedido.");
 }
 
 /* =========================================================
@@ -836,7 +825,7 @@ burger.addEventListener("click", () => {
 $$(".mnav a").forEach((a) => a.addEventListener("click", () => { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", false); }));
 
 const header = $("#header");
-const secoes = ["colecao", "como-comprar", "sobre", "comunidade"].map((id) => document.getElementById(id));
+const secoes = ["colecao", "sobre", "comunidade"].map((id) => document.getElementById(id));
 addEventListener("scroll", () => {
   header.classList.toggle("is-scrolled", scrollY > 10);
   const y = scrollY + innerHeight * 0.35;
