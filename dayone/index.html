@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scatto · Day One</title>
+<meta name="claude:search" content="Página de boas-vindas de uma marca de camisetas, aberta por QR code. Tem atalhos para o Instagram e o site da marca e um jogo de reflexo: a tela escurece, a pessoa espera o clique e toca o mais rápido possível, com tempo em milissegundos. Visual sóbrio em off-white e preto, com tipografia serifada em itálico.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F4F1EC;--sand:#E7E1D6;--ink:#161616;--mute:#5a5650;--line:#d6cfc3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400}
+.lab{font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:520px;margin:0 auto;padding:28px 22px 40px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{width:44px;display:block}
+.hero{margin:13vh 0 0;display:grid;gap:14px}
+.hero h1{margin:0;font-size:clamp(46px,13vw,64px);line-height:1}
+.hero p{margin:0;color:#3a3833;font-size:15px;max-width:34ch}
+.links{margin-top:auto;padding-top:48px;display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 22px;border:1px solid var(--ink);border-radius:2px;background:none;text-decoration:none;cursor:pointer;font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main:hover{background:#2b2b2b}
+.btn small{font-size:12px;font-weight:400;opacity:.7}
+.btn svg{width:18px;height:18px;flex:none}
+footer{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+footer img{width:96px;display:block}
+footer span{font-size:12px;color:var(--mute)}
+</style>
+<main id="home">
+  <div class="top">
+    <img src="emblema_escuro.png" alt="Scatto">
+    <span class="lab">Day One</span>
+  </div>
+  <div class="hero">
+    <h1 class="serif">Um segundo que fica.</h1>
+    <p>Scatto, em italiano, é o clique de uma câmera e também a arrancada de quem corre. Teste o seu.</p>
+  </div>
+  <nav class="links" aria-label="Atalhos">
+    <button class="btn main" id="play" type="button"><span>Qual é o seu scatto?<br><small>Um jogo de reflexo de 30 segundos</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+    <a class="btn" id="ig" href="https://www.instagram.com/scattowear/" target="_blank" rel="noopener"><span>Instagram<br><small>@scattowear</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a>
+    <a class="btn" id="site" href="https://scattowear.com.br/" target="_blank" rel="noopener"><span>Conheça a Day One<br><small>Site da Scatto</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </nav>
+  <footer><img src="wordmark_escuro.png" alt="Scatto"><span id="bestHome"></span></footer>
+</main>
+
+<style>
+#game{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background .08s}
+#game.on{display:flex}
+#game.go{background:var(--paper);color:var(--ink)}
+#game.early{background:#3a1d17}
+.gtop{display:flex;justify-content:space-between;align-items:center;padding:22px;gap:12px}
+.gtop .lab{color:inherit;opacity:.7}
+.x{width:44px;height:44px;border:1px solid currentColor;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;opacity:.8}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;opacity:.6}
+.dots i.done{background:currentColor;opacity:1}
+#zone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px;cursor:pointer;border:0;background:none;color:inherit;width:100%}
+#zone img{width:120px;display:block}
+#big{font-family:Manrope,system-ui,sans-serif;font-weight:500;font-size:clamp(40px,12vw,68px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0}
+#sub{margin:0;font-size:15px;max-width:30ch;opacity:.8}
+.res{display:none;flex-direction:column;gap:12px;padding:0 22px 28px;max-width:520px;width:100%;margin:0 auto}
+.res.on{display:flex}
+.res .row{display:flex;gap:10px}
+.res .row>*{flex:1}
+.gbtn{min-height:54px;border:1px solid currentColor;border-radius:2px;background:none;cursor:pointer;font-weight:500;font-size:15px;text-decoration:none;display:grid;place-items:center}
+.gbtn.fill{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#copied{min-height:1.4em;margin:0;text-align:center;font-size:13px;opacity:.75}
+</style>
+<section id="game" role="dialog" aria-modal="true" aria-label="Jogo: qual é o seu scatto?">
+  <div class="gtop">
+    <span class="lab">Qual é o seu scatto?</span>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="x" id="close" type="button" aria-label="Fechar o jogo"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"/></svg></button>
+  </div>
+  <button id="zone" type="button" aria-live="assertive">
+    <img id="mark" src="emblema_claro.png" alt="">
+    <p id="big">Toque para começar</p>
+    <p id="sub">Quando a tela clarear, toque o mais rápido que puder. São cinco disparos.</p>
+  </button>
+  <div class="res" id="res">
+    <div class="row">
+      <button class="gbtn fill" id="again" type="button">Jogar de novo</button>
+      <button class="gbtn" id="share" type="button">Copiar resultado</button>
+    </div>
+    <p id="copied" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const game=$('game'),zone=$('zone'),big=$('big'),sub=$('sub'),mark=$('mark'),dots=[...$('dots').children],res=$('res');
+const ROUNDS=5;
+let state='idle',times=[],timer=0,t0=0,last={avg:0,best:0};
+const store={get(){try{return +localStorage.getItem('scatto-best')||0}catch(e){return 0}},set(v){try{localStorage.setItem('scatto-best',v)}catch(e){}}};
+function showBest(){const b=store.get();$('bestHome').textContent=b?`Seu melhor scatto: ${b} ms`:''}
+function tier(ms){if(ms<200)return'Instante perfeito.';if(ms<240)return'Olho de fotógrafo.';if(ms<290)return'Arrancada forte.';if(ms<360)return'Bom reflexo.';return'O dia mal começou.'}
+function paint(cls){game.classList.remove('go','early');if(cls)game.classList.add(cls);mark.src=cls==='go'?'emblema_escuro.png':'emblema_claro.png'}
+function setDots(){dots.forEach((d,i)=>d.classList.toggle('done',i<times.length))}
+function open(){game.classList.add('on');document.body.style.overflow='hidden';reset();zone.focus()}
+function close(){clearTimeout(timer);game.classList.remove('on');document.body.style.overflow='';showBest();$('play').focus()}
+function reset(){clearTimeout(timer);state='idle';times=[];setDots();paint();res.classList.remove('on');$('copied').textContent='';big.textContent='Toque para começar';sub.textContent='Quando a tela clarear, toque o mais rápido que puder. São cinco disparos.'}
+function arm(){state='wait';paint();big.textContent='Espere o clique…';sub.textContent='Não toque ainda.';timer=setTimeout(()=>{state='go';paint('go');t0=performance.now();big.textContent='Agora!';sub.textContent=''},1200+Math.random()*2600)}
+function finish(){state='done';const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length),best=Math.min(...times);last={avg,best};
+  const prev=store.get();if(!prev||avg<prev)store.set(avg);
+  paint();big.textContent=`${avg} ms`;sub.textContent=`${tier(avg)} Melhor disparo: ${best} ms.${!prev||avg<prev?' Seu novo recorde.':` Seu recorde: ${prev} ms.`}`;res.classList.add('on')}
+function hit(){
+  if(state==='idle'){arm();return}
+  if(state==='wait'){clearTimeout(timer);state='early';paint('early');big.textContent='Cedo demais.';sub.textContent='O instante ainda não tinha chegado. Toque para tentar de novo.';return}
+  if(state==='early'){arm();return}
+  if(state==='go'){const ms=Math.round(performance.now()-t0);times.push(ms);setDots();
+    if(times.length>=ROUNDS){finish();return}
+    state='shown';paint();big.textContent=`${ms} ms`;sub.textContent=`${ROUNDS-times.length} ${ROUNDS-times.length>1?'disparos restantes':'disparo restante'}. Toque para seguir.`;return}
+  if(state==='shown'){arm()}
+}
+zone.addEventListener('pointerdown',e=>{e.preventDefault();hit()});
+zone.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)hit()}});
+zone.addEventListener('click',e=>{if(e.detail===0)return;e.preventDefault()});
+$('play').addEventListener('click',open);
+$('close').addEventListener('click',close);
+$('again').addEventListener('click',reset);
+game.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('share').addEventListener('click',async()=>{const t=`Meu scatto: ${last.avg} ms (melhor disparo: ${last.best} ms). Qual é o seu? #DayOne @scattowear`;
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiado. Cole no seu story e marque @scattowear.'}catch(e){$('copied').textContent=t}});
+showBest();
+}
+</script>
+</body>
+</html>
