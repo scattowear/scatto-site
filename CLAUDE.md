@@ -1,6 +1,6 @@
 # Site da Scatto
 
-Scatto: streetwear premium com DNA de treino, de Campina Grande (PB). Camisetas oversized 100% algodão, produzidas sob encomenda. O site é a vitrine e leva o cliente ao WhatsApp.
+Scatto: streetwear premium para o dia inteiro, de Campina Grande (PB). O treino é o DNA, mas aparece nas imagens e na comunidade, não nos textos. Camisetas oversized 100% algodão, produzidas sob encomenda. O site é a vitrine e leva o cliente ao WhatsApp.
 
 ## Como publicar
 
@@ -22,6 +22,7 @@ O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adapta
 
 ## Regras de marca (seguir sempre)
 
+- "Treino", "academia", "pós-treino" no máximo 1 ou 2 vezes no site e nunca em títulos. Textos falam de dia, rotina, rua, cidade, conforto, presença.
 - Vocabulário: nunca a palavra "drop" (use "coleção"). Nada de escassez ou exclusividade ("esgotado", "últimas peças", "limitada", "sem reposição", contagem regressiva). "Premium", nunca "luxo".
 - Sem noite, madrugada, São Paulo, câmera/REC, vermelho. O nome "scatto" (o disparo, o arranque) só de forma sutil.
 - Só camisetas oversized de algodão nesta fase. Não prometer performance (algodão não é técnico).
