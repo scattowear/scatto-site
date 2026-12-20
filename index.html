@@ -533,7 +533,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="piece__text reveal">
         <span class="label">A peça</span>
         <h2 class="h2">Do fio à gola.</h2>
-        <p class="lead">Cada peça é produzida após o seu pedido, com acabamento revisado uma a uma.</p>
+        <p class="lead">Malha 100% algodão, corte oversized e acabamento revisado peça a peça.</p>
         <ul class="specs" id="specs"></ul>
       </div>
     </div>
@@ -563,7 +563,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <ul class="facts reveal">
         <li>100% algodão</li>
         <li>Acabamento revisado peça a peça</li>
-        <li>Produzida após o seu pedido</li>
+        <li>Corte oversized</li>
       </ul>
       <p class="manifesto__name reveal">Scatto, em italiano, é o instante de um clique. <em>Um segundo que fica.</em></p>
       <p class="manifesto__origin reveal">Criada em Campina Grande, PB.</p>
@@ -641,8 +641,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="reveal">
         <div class="faq">
           <details><summary>Como finalizo meu pedido?</summary><div class="faq__body"><p>Monte seu pedido no site e clique em Finalizar pedido. Nosso atendimento confirma tamanho, pagamento e entrega com você.</p></div></details>
-          <details><summary>Qual o prazo?</summary><div class="faq__body"><p id="faqPrazo"></p></div></details>
-          <details><summary>Vocês entregam onde?</summary><div class="faq__body"><p id="faqEntrega"></p></div></details>
+          <details><summary>Quanto custa a entrega?</summary><div class="faq__body"><p class="entrega-txt"></p><p><a class="link" data-wa="entrega" href="#" target="_blank" rel="noopener">Consultar valor da entrega</a></p></div></details>
           <details><summary>Como escolho o tamanho?</summary><div class="faq__body"><p>Veja as medidas de cada tamanho no <button class="inline-link" data-open-sizes>guia de tamanhos</button>.</p></div></details>
           <details id="faq-trocas"><summary>Posso trocar?</summary><div class="faq__body"><p id="faqTrocas"></p></div></details>
         </div>
@@ -699,7 +698,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
           <details><summary>Tecido e caimento</summary><div class="faq__body" id="pdpTecido"></div></details>
           <details><summary>Cuidados</summary><div class="faq__body"><p>Lave do avesso, à mão ou em ciclo delicado.</p><p>Não use alvejante.</p><p>Seque à sombra.</p><p>Passe em temperatura baixa e do avesso, sem passar o ferro sobre a estampa.</p></div></details>
           <details><summary>Tamanhos</summary><div class="faq__body" id="pdpTamanhos"></div></details>
-          <details><summary>Produção e entrega</summary><div class="faq__body" id="pdpEntrega"></div></details>
+          <details><summary>Entrega</summary><div class="faq__body"><p class="entrega-txt"></p><p><a class="link" data-wa="entrega" href="#" target="_blank" rel="noopener">Consultar valor da entrega</a></p></div></details>
         </div>
       </div>
     </div>
@@ -716,7 +715,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <div class="panel__body" id="orderBody"></div>
   <div class="panel__foot" id="orderFoot">
     <div class="total"><span>Subtotal</span><span id="orderTotal">R$ 0</span></div>
-    <p class="panel__info" id="orderInfo"></p>
+    <p class="panel__info">Valor da entrega: <a class="link" data-wa="entrega" href="#" target="_blank" rel="noopener">consultar</a></p>
     <p class="panel__fine">Seu pedido é finalizado com o nosso atendimento personalizado, que confirma tamanho, pagamento e entrega com você.</p>
     <button class="btn btn--solid" id="finish">
       Finalizar pedido
@@ -776,9 +775,8 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 const WHATSAPP_NUMERO = "558393706021";      // só números: 55 + DDD + número
 const NOME_COLECAO = "Day One";          // nome da coleção, sempre assim: Day One
 const MOSTRAR_ROLES = false;                 // true mostra o bloco "Rolês Scatto" na comunidade
-const PRAZO_PRODUCAO_DIAS = 7;                // dias úteis para produzir a peça
 const GRAMATURA = "200 g/m²";                 // dado do fornecedor
-const ENTREGA_TEXTO = "Atendemos Campina Grande e região. Para outras cidades, fale com o nosso atendimento.";
+const ENTREGA_TEXTO = "O valor da entrega depende do seu endereço. Consulte com o nosso atendimento.";
 const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento, com a peça sem uso e com a etiqueta. Fale com o atendimento para combinar.";
 
 // =========================================================
@@ -860,7 +858,7 @@ const FICHA = [
   ["Fio", "26.1 penteado", "Fio 26.1 penteado"],
   ["Lavagem", "Pré-encolhida, para manter a modelagem depois das lavagens", "Pré-encolhida, para manter a modelagem depois das lavagens"],
   ["Corte", "Oversized", "Corte oversized"],
-  ["Produção", "Produzida após o seu pedido, com acabamento revisado peça a peça", "Produzida após o seu pedido, com acabamento revisado peça a peça"],
+  ["Acabamento", "Revisado peça a peça", "Acabamento revisado peça a peça"],
 ];
 
 // Rolês Scatto (exemplos; só aparecem com MOSTRAR_ROLES = true)
@@ -905,14 +903,15 @@ function midia(produtoId, slot, legenda, classe = "", fundo = "") {
 
 /* textos que dependem da configuração */
 $$("[data-collection]").forEach((el) => (el.textContent = NOME_COLECAO));
-const MSG = { atendimento: "Olá, Scatto. Gostaria de falar com o atendimento." };
+const MSG = {
+  atendimento: "Olá, Scatto. Gostaria de falar com o atendimento.",
+  entrega: "Olá, Scatto. Gostaria de saber o valor da entrega para o meu endereço.\nCEP: ",
+};
 $$("[data-wa]").forEach((a) => (a.href = waLink(MSG[a.dataset.wa])));
 
 $("#specs").innerHTML = FICHA.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-$("#footerSum").textContent = `Camisetas oversized 100% algodão. ${ENTREGA_TEXTO}`;
-$("#faqEntrega").textContent = ENTREGA_TEXTO;
-$("#orderInfo").textContent = `Produção em até ${PRAZO_PRODUCAO_DIAS} dias úteis. ${ENTREGA_TEXTO}`;
-$("#faqPrazo").textContent = `Cada peça é produzida após o pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`;
+$("#footerSum").textContent = "Camisetas oversized 100% algodão.";
+$$(".entrega-txt").forEach((el) => (el.textContent = ENTREGA_TEXTO));
 $("#faqTrocas").textContent = TROCAS_TEXTO;
 $$("[data-faq]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.faq); if (d) d.open = true; }));
 // Desenho da camiseta com as medidas numeradas (1 largura, 2 comprimento, 3 manga, 4 busto)
@@ -945,7 +944,6 @@ const comoMedir = `<div class="measure">
 $("#sizeGuideBody").innerHTML = desenhoMedidas + tabelaMedidas + comoMedir;
 $("#pdpTecido").innerHTML = FICHA.map(([, , f]) => `<p>${f}</p>`).join("");
 $("#pdpTamanhos").innerHTML = desenhoMedidas + tabelaMedidas + comoMedir;
-$("#pdpEntrega").innerHTML = `<p>Produzida após o seu pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.</p><p>${ENTREGA_TEXTO}</p>`;
 
 if (MOSTRAR_ROLES) {
   $("#rolesBlock").hidden = false;
@@ -1232,7 +1230,7 @@ function mensagemDoPedido(itens) {
     const p = VARIANTES.find((x) => x.id === i.id);
     return `- Scatto ${p.nome} · ${p.cor} · ${i.tamanho} · ${i.qtd} un. · ${reais(p.preco * i.qtd)}`;
   });
-  return ["Olá, Scatto. Gostaria de finalizar o pedido abaixo:", ...linhas, `Subtotal: ${reais(totalDe(itens))}`, "Nome: "].join("\n");
+  return ["Olá, Scatto. Gostaria de finalizar o pedido abaixo:", ...linhas, `Subtotal: ${reais(totalDe(itens))}`, "Nome: ", "CEP para a entrega: "].join("\n");
 }
 function finalizarPedido(itens) {
   if (!itens.length) return;

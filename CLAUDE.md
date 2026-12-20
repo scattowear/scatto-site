@@ -28,6 +28,7 @@ O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adapta
 - A noite só aparece como parte do dia (ex.: barzinho às 20h), nunca como estética noturna. Sem madrugada, São Paulo, câmera/REC, vermelho. O nome "scatto" (o disparo, o arranque) só de forma sutil.
 - Só camisetas oversized de algodão nesta fase. Não prometer performance (algodão não é técnico).
 - Não mencionar frete para o Brasil nem pagamento online por enquanto.
+- Nada de "produzida após o pedido", encomenda ou prazo de entrega no site. Valor da entrega: link "Consultar valor da entrega" abre o WhatsApp pedindo o CEP.
 - Loja premium: o WhatsApp nunca é anunciado como processo de compra. Ele só aparece como "atendimento personalizado" ao clicar "Finalizar pedido" (e em "Falar com o atendimento"). Sem "Como comprar", sem verde do WhatsApp, sem "chama no zap". Use "atendimento", "pedido", "finalizar". Constante TROCAS_TEXTO guarda a política de trocas.
 - Tom: PT-BR, frases curtas, calmo e confiante, sem exclamações nem gírias forçadas.
 - Visual: manhã cedo, luz natural, muito espaço. Off-white #F4F1EC, areia #E7E1D6, preto lavado #1C1C1C, texto #161616, cinza quente no secundário, um detalhe verde-musgo #4F5B3A (variável `--accent`, usar pouco). Inter + Instrument Serif. Animações só fade + leve subida, respeitando prefers-reduced-motion. Mobile first, alvos de toque ≥ 44px.
