@@ -1,50 +1,31 @@
 # Site da Scatto
 
-Site da Scatto, marca de camisetas oversized. É um site estático (HTML, CSS e JavaScript puros, sem build), publicado no Cloudflare.
+Scatto: streetwear premium com DNA de treino, de Campina Grande (PB). Camisetas oversized 100% algodão, produzidas sob encomenda. O site é a vitrine e leva o cliente ao WhatsApp.
 
 ## Como publicar
 
-- O repositório está ligado ao Worker `scatto-site` no Cloudflare (Workers Builds).
-- Todo push na branch `main` publica o site sozinho em poucos minutos. Não precisa rodar nada localmente.
+- O repositório está ligado ao Worker `scatto-site` no Cloudflare (Workers Builds). Todo push na branch `main` publica sozinho em 1 ou 2 minutos (scattowear.com.br).
 - **Nunca dê push sem a pessoa mandar "subir".** Trabalhe e faça commit só localmente até o comando.
-- A configuração está em `wrangler.jsonc`. O arquivo `.assetsignore` lista o que não vai pro ar (docs, este arquivo etc.).
-- Antes de dar push, abra o `index.html` no navegador (ou rode `python -m http.server`) e confira desktop, tablet e celular, nos temas claro e escuro.
+- `.assetsignore` lista o que não vai pro ar (docs, gestor, este arquivo etc.).
 
 ## Estrutura
 
-```
-content.js        CONTEÚDO editável (peças, esgotados, preços, textos, banner, contatos)
-index.html        página única (header, hero, manifesto, Vista Scatto, coleção, canal, rodapé, modais)
-css/style.css     todo o estilo; temas por variáveis CSS (:root e :root[data-theme="dark"])
-js/main.js        camisetas, WhatsApp, modais, tema, animações (um único loop rAF)
-assets/images/    fotos do banner (capa.png, capa-2.png) e logos
-assets/fonts/     fontes
-docs/             anotações, não vão pro ar
-gestor/           skill "scatto-gestor" (painel de gestão do conteúdo), não vai pro ar
-```
+Um único `index.html`, com CSS e JS embutidos (só Google Fonts externo). Logos em `assets/images/`.
 
-## Onde mudar as coisas
+No topo do `<script>` ficam as constantes editáveis: `WHATSAPP_NUMERO`, `NOME_COLECAO`, `PRAZO_PRODUCAO_DIAS`, `GRAMATURA`, `ENTREGA_TEXTO`, `PRODUTOS`, `CORES`, `TAMANHOS`, `MEDIDAS` (guia de tamanhos), `FICHA` (a peça) e `ROLES` (rolês da comunidade).
 
-Conteúdo do dia a dia (peças, preços, cores e tamanhos esgotados, textos, fotos do banner, coleção, canal e contatos) fica em `content.js` e é editado pela skill `gestor/scatto-gestor`. O `js/main.js` só lê esse arquivo. Abaixo, o que é estrutura:
+A finalização do pedido fica isolada em `finalizarPedido()` / `mensagemDoPedido()`: hoje abre o WhatsApp; para um checkout de verdade, troque só essa função.
 
-- **Camisetas**: dados em `content.js` (`camisetas`); `js/main.js` monta os cards (`TEES`, `quickHtml`). Tamanhos em `SIZES`. O `id` liga a peça à estampa.
-- **Estampas desenhadas nos cards**: objeto `PRINTS` em `js/main.js` (provisórias, até ter fotos reais).
-- **WhatsApp da loja**: `contato.whatsapp` em `content.js`.
-  - Compra (barra de tamanhos do card): "Olá! Tenho interesse em comprar a Camiseta {nome}, na cor {cor}, tamanho {T}."
-  - Botão flutuante "Fale conosco": "Olá! Gostaria de tirar uma dúvida com a Scatto."
-- **Canal de lançamentos**: `canal.link` em `content.js`. Vazio mostra o aviso "em breve".
-- **Fotos do banner**: `banner.fotos` em `content.js`. A troca acontece no chiado grande de TV.
-- **Coleção atual**: seção `#drop` em `index.html`. O id `#drop` não muda quando a coleção trocar; só o texto. O botão "Ver coleção" do Sobre nós aponta pra `#drop`.
-- **Sobre nós**: modal `#about` em `index.html`.
+Seções: menu (Coleção, Como comprar, Comunidade, Sobre, Meu pedido), hero, faixa, vitrine com filtro por cor, A peça, Como comprar, manifesto (seção escura), Comunidade e Rolês Scatto, lista de novidades (demonstração) e rodapé. Painel lateral "Meu pedido" e diálogo "Guia de tamanhos".
 
-## Estilo da marca (seguir sempre)
+O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adaptado a esta estrutura.
 
-- Só preto e branco. Visual clean, streetwear premium, minimalista.
-- Textos pequenos e elegantes. Evitar títulos gigantes, poluição visual, faixas de texto correndo, números no menu.
-- A coleção atual se chama **1nitial**. Escrever só "1nitial", nunca "Drop" ou "Coleção 1nitial".
-- Menu: Home, Vista Scatto (vai pras camisetas), 1nitial (vai pra coleção), Sobre nós (abre o modal).
-- Nomes das camisetas em inglês (Concrete, Space, Surplus).
-- Compra só pela barra de tamanhos de cada card, que abre o WhatsApp. Não tem carrinho nem botão Comprar no topo.
-- Tema escuro: vidro cinza espelhado, com elementos de fundo suaves.
-- Efeitos: chiado de TV sutil (abertura, banner, botão do WhatsApp), divisores com linha, "+" e o "S".
-- Cuidado técnico: nunca colocar `filter` em filhos de um elemento com `backdrop-filter` (quebra no celular).
+## Regras de marca (seguir sempre)
+
+- Vocabulário: nunca a palavra "drop" (use "coleção"). Nada de escassez ou exclusividade ("esgotado", "últimas peças", "limitada", "sem reposição", contagem regressiva). "Premium", nunca "luxo".
+- Sem noite, madrugada, São Paulo, câmera/REC, vermelho. O nome "scatto" (o disparo, o arranque) só de forma sutil.
+- Só camisetas oversized de algodão nesta fase. Não prometer performance (algodão não é técnico).
+- Não mencionar frete para o Brasil nem pagamento online por enquanto.
+- Tom: PT-BR, frases curtas, calmo e confiante, sem exclamações nem gírias forçadas.
+- Visual: manhã cedo, luz natural, muito espaço. Off-white #F4F1EC, areia #E7E1D6, preto lavado #1C1C1C, texto #161616, cinza quente no secundário, um detalhe verde-musgo #4F5B3A (variável `--accent`, usar pouco). Inter + Instrument Serif. Animações só fade + leve subida, respeitando prefers-reduced-motion. Mobile first, alvos de toque ≥ 44px.
+- Mensagens do WhatsApp com acentos e quebras de linha, sempre via `encodeURIComponent`.
