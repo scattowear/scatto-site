@@ -362,6 +362,12 @@ body.order-open .panel { transform: none; visibility: visible; transition: trans
 .table--sizes th { letter-spacing: .08em !important; }
 .table--sizes .nowrap { white-space: nowrap; }
 @media (max-width: 420px) { .table--sizes td { font-size: 12px; } }
+.tee-fig { display: block; width: min(300px, 100%); height: auto; margin: 24px auto 4px; }
+.tee-fig__body { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tee-fig__m line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.tee-fig__n text { font-family: var(--sans, Inter, sans-serif); font-size: 12px; fill: var(--accent); }
+i.n { font-style: normal; color: var(--accent); margin-right: 6px; }
+.table--sizes th i.n { display: block; margin: 0 0 2px; }
 .measure { margin-top: 20px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .measure p + p { margin-top: 4px; }
 .measure b { font-weight: 500; color: var(--ink); }
@@ -909,19 +915,36 @@ $("#orderInfo").textContent = `Produção em até ${PRAZO_PRODUCAO_DIAS} dias ú
 $("#faqPrazo").textContent = `Cada peça é produzida após o pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`;
 $("#faqTrocas").textContent = TROCAS_TEXTO;
 $$("[data-faq]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.faq); if (d) d.open = true; }));
-const tabelaMedidas = `<table class="table table--sizes"><thead><tr><th>Tamanho</th><th>Largura</th><th>Compri&shy;mento</th><th>Manga</th><th>Busto <span class="nowrap">(volta)</span></th></tr></thead><tbody>${
+// Desenho da camiseta com as medidas numeradas (1 largura, 2 comprimento, 3 manga, 4 busto)
+const desenhoMedidas = `<svg class="tee-fig" viewBox="0 0 320 240" role="img" aria-label="Desenho da camiseta mostrando onde medir: 1 largura, 2 comprimento, 3 manga e 4 busto">
+  <path class="tee-fig__body" d="M130 34 Q160 56 190 34 L228 44 L292 84 L272 124 L234 106 L234 206 L86 206 L86 106 L48 124 L28 84 L92 44 Z"/>
+  <path class="tee-fig__body" d="M130 34 Q160 64 190 34"/>
+  <g class="tee-fig__m">
+    <line x1="86" y1="220" x2="234" y2="220"/>
+    <line x1="126" y1="42" x2="126" y2="206"/>
+    <line x1="196" y1="24" x2="298" y2="72"/>
+    <line x1="86" y1="114" x2="234" y2="114"/>
+  </g>
+  <g class="tee-fig__n">
+    <text x="246" y="224">1</text>
+    <text x="118" y="34">2</text>
+    <text x="304" y="82">3</text>
+    <text x="70" y="118">4</text>
+  </g>
+</svg>`;
+const tabelaMedidas = `<table class="table table--sizes"><thead><tr><th>Tamanho</th><th><i class="n">1</i>Largura</th><th><i class="n">2</i>Compri&shy;mento</th><th><i class="n">3</i>Manga</th><th><i class="n">4</i>Busto <span class="nowrap">(volta)</span></th></tr></thead><tbody>${
   TAMANHOS.map((t) => `<tr><td>${t}</td>${MEDIDAS[t].map((n) => `<td>${n} cm</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 const comoMedir = `<div class="measure">
-  <p><b>Largura:</b> de um lado ao outro da barra, com a peça estendida.</p>
-  <p><b>Comprimento:</b> do ombro, junto à gola, até a barra.</p>
-  <p><b>Manga:</b> da gola até a ponta da manga.</p>
-  <p><b>Busto:</b> a volta inteira da peça na altura do peito.</p>
+  <p><b><i class="n">1</i>Largura:</b> de um lado ao outro da barra, com a peça estendida.</p>
+  <p><b><i class="n">2</i>Comprimento:</b> do ombro, junto à gola, até a barra.</p>
+  <p><b><i class="n">3</i>Manga:</b> da gola até a ponta da manga.</p>
+  <p><b><i class="n">4</i>Busto:</b> a volta inteira da peça na altura do peito.</p>
   <p>Medidas da peça estendida, sem esticar. Podem variar até 2 cm.</p>
   <p class="measure__tip">A modelagem já é oversized. Para um caimento mais ajustado, escolha um tamanho abaixo do seu habitual.</p>
 </div>`;
-$("#sizeGuideBody").innerHTML = tabelaMedidas + comoMedir;
+$("#sizeGuideBody").innerHTML = desenhoMedidas + tabelaMedidas + comoMedir;
 $("#pdpTecido").innerHTML = FICHA.map(([, , f]) => `<p>${f}</p>`).join("");
-$("#pdpTamanhos").innerHTML = tabelaMedidas + comoMedir;
+$("#pdpTamanhos").innerHTML = desenhoMedidas + tabelaMedidas + comoMedir;
 $("#pdpEntrega").innerHTML = `<p>Produzida após o seu pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.</p><p>${ENTREGA_TEXTO}</p>`;
 
 if (MOSTRAR_ROLES) {
