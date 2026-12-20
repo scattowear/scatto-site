@@ -16,7 +16,7 @@ No topo do `<script>` ficam as constantes editáveis: `WHATSAPP_NUMERO`, `NOME_C
 
 A finalização do pedido fica isolada em `finalizarPedido()` / `mensagemDoPedido()`: hoje abre o WhatsApp; para um checkout de verdade, troque só essa função.
 
-Seções: menu (Coleção, Comunidade, Sobre, Meu pedido), hero, faixa, vitrine com filtro por cor, A peça, manifesto (seção escura), Comunidade e Rolês Scatto, lista de novidades (demonstração), Atendimento (perguntas em acordeão) e rodapé. Painel lateral "Meu pedido" e diálogo "Guia de tamanhos".
+Seções: menu (Coleção, Comunidade, Sobre, Meu pedido), hero, faixa, vitrine com filtro por cor (cards só com imagem, nome, cor e preço), A peça, O cuidado, manifesto (seção escura), Comunidade e Rolês Scatto, lista de novidades (demonstração), Atendimento (perguntas em acordeão) e rodapé. Página da peça em tela cheia pelo endereço #tee-01/preto (galeria, cor, tamanho, acordeões, próxima peça). Painel lateral "Meu pedido" e diálogo "Guia de tamanhos". Peças em `MODELOS` (TEE 01, TEE 02 — DETALHE COSTAS); fotos reais entram em `FOTOS` (carregam com lazy loading).
 
 O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adaptado a esta estrutura.
 
@@ -31,3 +31,4 @@ O painel/skill em `gestor/` ainda lê o antigo `content.js` e precisa ser adapta
 - Tom: PT-BR, frases curtas, calmo e confiante, sem exclamações nem gírias forçadas.
 - Visual: manhã cedo, luz natural, muito espaço. Off-white #F4F1EC, areia #E7E1D6, preto lavado #1C1C1C, texto #161616, cinza quente no secundário, um detalhe verde-musgo #4F5B3A (variável `--accent`, usar pouco). Inter + Instrument Serif. Animações só fade + leve subida, respeitando prefers-reduced-motion. Mobile first, alvos de toque ≥ 44px.
 - Mensagens do WhatsApp com acentos e quebras de linha, sempre via `encodeURIComponent`.
+- Padrão premium internacional (espírito Cole Buxton, Aesop, COS, Lemaire): pouco texto, muito espaço, rótulos em caixa alta 11px com letter-spacing .16em, títulos leves, preços sem centavos e com números tabulares, transições lentas (~800ms), nada de parcelamento, desconto ou promoção.
