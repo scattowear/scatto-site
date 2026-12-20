@@ -45,6 +45,7 @@ section { padding: var(--gap-section) 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* tipografia */
+[data-collection] { text-transform: none !important; }
 .label, .eyebrow { display: inline-block; font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 .title { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -.015em; }
 .title em, .h2 em { font-style: italic; }
@@ -192,6 +193,7 @@ body.menu-open .mnav { display: flex; }
 .day__item .ph { aspect-ratio: 3 / 4; }
 @media (min-width: 900px) { .day { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 20px; overflow: visible; margin: 0; padding: 0; } .day__item:nth-child(even) { margin-top: 64px; } }
 .community__ig { margin-top: 56px; }
+.community__tag { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
 .roles[hidden] { display: none; }
 .roles { margin-top: clamp(80px, 10vw, 140px); display: grid; gap: 32px; }
 .roles__list { list-style: none; }
@@ -397,7 +399,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <rect style="--i:5" fill="none" stroke="currentColor" stroke-width="18" x="1837" y="299" width="186" height="94" rx="38"/>
     </svg>
     <span class="intro__line"></span>
-    <span class="intro__cap" data-collection>Coleção 01</span>
+    <span class="intro__cap" data-collection>Day One</span>
   </div>
 </div>
 
@@ -439,7 +441,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text reveal">
-        <span class="label" data-collection>Coleção 01</span>
+        <span class="label" data-collection>Day One</span>
         <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
         <p class="lead">Camisetas oversized de algodão pesado, feitas para acompanhar o seu dia. Do primeiro compromisso ao último.</p>
         <a class="btn btn--solid" href="#colecao">Ver coleção</a>
@@ -452,14 +454,14 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 
   <!-- ================= FAIXA ================= -->
   <div class="strip">
-    <div class="wrap strip__in"><span class="label" data-collection>Coleção 01</span><span class="label">Algodão 100%</span><span class="label">Oversized</span></div>
+    <div class="wrap strip__in"><span class="label" data-collection>Day One</span><span class="label">Algodão 100%</span><span class="label">Oversized</span></div>
   </div>
 
   <!-- ================= COLEÇÃO ================= -->
   <section id="colecao" class="shop">
     <div class="wrap">
       <div class="shop__head reveal">
-        <h2 class="h2" data-collection>Coleção 01</h2>
+        <h2 class="h2" data-collection>Day One</h2>
         <button class="link" data-open-sizes>Guia de tamanhos</button>
       </div>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por cor"></div>
@@ -546,6 +548,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       </div>
 
       <p class="community__ig reveal"><a class="link" href="https://instagram.com/scattowear" target="_blank" rel="noopener">@scattowear no Instagram</a></p>
+      <p class="community__tag reveal">Vista, poste e marque #DayOne</p>
 
       <!-- Rolês Scatto: aparece só com MOSTRAR_ROLES = true (no topo do script) -->
       <div class="roles" id="rolesBlock" hidden>
@@ -624,7 +627,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     <div class="pdp__gallery" id="pdpGallery"></div>
     <div class="pdp__info">
       <div class="pdp__sticky">
-        <span class="label" data-collection>Coleção 01</span>
+        <span class="label" data-collection>Day One</span>
         <h1 class="pdp__name" id="pdpName"></h1>
         <p class="pdp__color" id="pdpColor"></p>
         <p class="pdp__price price" id="pdpPrice"></p>
@@ -721,7 +724,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
    CONFIGURAÇÃO · preencha aqui
    ========================================================= */
 const WHATSAPP_NUMERO = "558393706021";      // só números: 55 + DDD + número
-const NOME_COLECAO = "Coleção 01";
+const NOME_COLECAO = "Day One";          // nome da coleção, sempre assim: Day One
 const MOSTRAR_ROLES = false;                 // true mostra o bloco "Rolês Scatto" na comunidade
 const PRAZO_PRODUCAO_DIAS = 7;                // dias úteis para produzir a peça
 const GRAMATURA = "240 g/m²";                 // entre 220 e 260
