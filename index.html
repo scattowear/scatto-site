@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scatto · Camisetas oversized feitas sob encomenda em Campina Grande</title>
-<meta name="description" content="Scatto: streetwear premium com DNA de treino. Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande, PB.">
+<meta name="description" content="Scatto: streetwear premium para o dia inteiro. Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande, PB.">
 <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,10 +192,16 @@ body.menu-open .mnav { display: flex; }
    Comunidade
    ========================================================= */
 .community__head { display: grid; gap: 18px; margin-bottom: 40px; }
-.mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.mosaic .ph { aspect-ratio: 3 / 4; border-radius: 4px; }
-.mosaic .ph:nth-child(2) { background: #DDD5C8; } .mosaic .ph:nth-child(3) { background: #D3CABB; } .mosaic .ph:nth-child(4) { background: #E0DACF; }
-@media (min-width: 900px) { .mosaic { grid-template-columns: repeat(4, 1fr); gap: 16px; } .mosaic .ph:nth-child(even) { margin-top: 48px; } }
+.day { display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+.day::-webkit-scrollbar { display: none; }
+.day__item { scroll-snap-align: start; }
+.day__hour { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; margin-bottom: 12px; color: var(--ink); }
+.day__item .ph { aspect-ratio: 3 / 4; border-radius: 4px; }
+@media (min-width: 900px) { .day { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; } .day__item:nth-child(even) { margin-top: 40px; } }
+.mark { display: block; width: auto; }
+.manifesto__top { display: flex; align-items: center; gap: 16px; }
+.manifesto__top .mark { height: 22px; color: var(--white); }
+.footer__mark { height: 26px; margin-bottom: 18px; color: var(--ink); }
 .roles { margin-top: clamp(56px, 8vw, 96px); display: grid; gap: 28px; }
 .roles__list { list-style: none; border-top: 1px solid var(--line); }
 .role { display: grid; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -370,15 +376,15 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     <div class="wrap hero__grid">
       <div class="hero__text reveal">
         <span class="eyebrow" data-collection>Coleção 01</span>
-        <h1 class="title">Do treino ao<br>resto <em>do dia.</em></h1>
-        <p class="lead">Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande para quem treina de verdade.</p>
+        <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
+        <p class="lead">Camisetas oversized de algodão pesado, feitas sob encomenda em Campina Grande. Do primeiro compromisso ao último.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#colecao">Ver a coleção</a>
           <a class="btn btn--line" href="#" data-wa="geral" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
-      <div class="hero__img ph reveal" role="img" aria-label="Foto provisória: pessoa de camiseta oversized saindo do treino, na luz da manhã">
-        <span class="ph__cap">Foto: pessoa de camiseta oversized saindo do treino, luz da manhã</span>
+      <div class="hero__img ph reveal" role="img" aria-label="Foto provisória: pessoa de camiseta oversized num café de rua, de manhã">
+        <span class="ph__cap">Foto: pessoa de camiseta oversized num café de rua, luz da manhã</span>
       </div>
     </div>
   </section>
@@ -433,8 +439,8 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <!-- ================= MANIFESTO ================= -->
   <section class="manifesto" id="sobre">
     <div class="wrap">
-      <span class="eyebrow reveal">Sobre a Scatto</span>
-      <p class="manifesto__text reveal">O treino acaba. O dia não. <span>A Scatto é para o que vem depois: o café, o trabalho, a rua, a próxima manhã às 6h.</span> Feita para quem tem rotina, não para quem só posa.</p>
+      <div class="manifesto__top reveal"><svg class="mark" viewBox="404 296 726 424" fill="currentColor" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg><span class="eyebrow">Sobre a Scatto</span></div>
+      <p class="manifesto__text reveal">Seu dia não cabe em uma roupa só. <span>Começa cedo, passa pelo trabalho, pela rua, pelo café e às vezes termina tarde.</span> A Scatto foi feita para acompanhar tudo isso, do mesmo jeito do começo ao fim.</p>
       <ul class="facts reveal">
         <li>100% algodão</li>
         <li>Feita em Campina Grande</li>
@@ -448,19 +454,37 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
     <div class="wrap">
       <div class="community__head reveal">
         <span class="eyebrow">Comunidade</span>
-        <h2 class="h2">A galera que treina com a Scatto.</h2>
+        <h2 class="h2">Quem veste Scatto.</h2>
+        <p class="lead">Gente de Campina, em todos os momentos do dia.</p>
       </div>
-      <div class="mosaic reveal">
-        <div class="ph" role="img" aria-label="Foto provisória: corrida de rua"><span class="ph__cap">Foto: corrida de rua</span></div>
-        <div class="ph" role="img" aria-label="Foto provisória: box de crossfit"><span class="ph__cap">Foto: box de crossfit</span></div>
-        <div class="ph" role="img" aria-label="Foto provisória: academia"><span class="ph__cap">Foto: academia</span></div>
-        <div class="ph" role="img" aria-label="Foto provisória: café pós-treino em Campina"><span class="ph__cap">Foto: café pós-treino em Campina</span></div>
+      <div class="day reveal" aria-label="Um dia com a Scatto">
+        <figure class="day__item">
+          <span class="day__hour">6h</span>
+          <div class="ph" style="background:#E0DACF" role="img" aria-label="Foto provisória, 6h: corrida no Açude Velho, luz da manhã, com camiseta Scatto"><span class="ph__cap">Foto: corrida no Açude Velho, luz da manhã</span></div>
+        </figure>
+        <figure class="day__item">
+          <span class="day__hour">8h</span>
+          <div class="ph" style="background:#DDD5C8" role="img" aria-label="Foto provisória, 8h: café depois da corrida, no centro, com camiseta Scatto"><span class="ph__cap">Foto: café depois da corrida, no centro</span></div>
+        </figure>
+        <figure class="day__item">
+          <span class="day__hour">13h</span>
+          <div class="ph" style="background:#D6CDBE" role="img" aria-label="Foto provisória, 13h: trabalho ou faculdade, com camiseta Scatto"><span class="ph__cap">Foto: trabalho ou faculdade</span></div>
+        </figure>
+        <figure class="day__item">
+          <span class="day__hour">17h</span>
+          <div class="ph" style="background:#D3C8B6" role="img" aria-label="Foto provisória, 17h: fim de tarde na rua, com camiseta Scatto"><span class="ph__cap">Foto: fim de tarde na rua</span></div>
+        </figure>
+        <figure class="day__item">
+          <span class="day__hour">20h</span>
+          <div class="ph ph--dark" style="background:#3A3733" role="img" aria-label="Foto provisória, 20h: barzinho com os amigos, com camiseta Scatto"><span class="ph__cap">Foto: barzinho com os amigos</span></div>
+        </figure>
       </div>
 
       <div class="roles">
         <div class="reveal">
-          <span class="eyebrow">Rolês Scatto</span>
-          <p class="lead" style="margin-top:12px">Treinos e encontros abertos, de manhã cedo. Chegue, treine junto e fique pro café.</p>
+          <h3 class="h2" style="font-size:clamp(28px,3vw,38px)">Rolês Scatto</h3>
+          <p class="lead" style="margin-top:12px">Encontros da galera em Campina.</p>
+          <p style="margin-top:12px;font-size:15px;color:var(--ink-2)">Corrida cedo, café depois, fim de tarde junto. Abertos para quem quiser chegar.</p>
           <p style="margin-top:20px"><a class="link" href="https://instagram.com/scattowear" target="_blank" rel="noopener">Siga @scattowear no Instagram</a></p>
         </div>
         <div class="reveal">
@@ -491,7 +515,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <p class="footer__sum" id="footerSum"></p>
+      <div><svg class="mark footer__mark" viewBox="404 296 726 424" fill="currentColor" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg><p class="footer__sum" id="footerSum"></p></div>
       <nav class="footer__links" aria-label="Rodapé">
         <a href="https://instagram.com/scattowear" target="_blank" rel="noopener">Instagram</a>
         <a href="#" data-wa="geral" target="_blank" rel="noopener">WhatsApp</a>
@@ -588,8 +612,9 @@ const FICHA = [
 // Rolês Scatto (exemplos)
 const ROLES = [
   { data: "10 jan", dia: "Sábado",  hora: "5h30", nome: "Corrida de rua",              local: "Açude Velho" },
-  { data: "24 jan", dia: "Sábado",  hora: "7h",   nome: "Treino coletivo de crossfit", local: "Box parceiro, a definir" },
-  { data: "01 fev", dia: "Domingo", hora: "8h",   nome: "Café pós-treino",             local: "Centro de Campina Grande" },
+  { data: "17 jan", dia: "Sábado",  hora: "6h30", nome: "Café da manhã depois da corrida", local: "Centro de Campina Grande" },
+  { data: "24 jan", dia: "Sábado",  hora: "7h",   nome: "Crossfit em grupo",           local: "Box parceiro, a definir" },
+  { data: "31 jan", dia: "Sábado",  hora: "17h",  nome: "Fim de tarde Scatto",         local: "Parque da Criança" },
 ];
 
 /* =========================================================
@@ -645,7 +670,7 @@ $("#grid").innerHTML = PRODUTOS.map((p) => `
   <article class="card reveal" data-id="${p.id}" data-cor="${p.corId}">
     <div class="card__img" data-swap role="button" tabindex="0" aria-label="Alternar foto: ${p.nome} ${p.cor} sozinha ou vestida">
       <div class="ph ${corEscura(p.corId) ? "ph--dark" : ""}" style="background:${tomDe(p.corId)}"><span class="ph__cap">Foto: ${p.nome.toLowerCase()} ${p.cor.toLowerCase()}, peça sozinha em fundo claro</span></div>
-      <div class="ph ph--worn" style="background:#D9D1C3"><span class="ph__cap">Foto: camiseta ${p.cor.toLowerCase()} vestida, pós-treino</span></div>
+      <div class="ph ph--worn" style="background:#D9D1C3"><span class="ph__cap">Foto: camiseta ${p.cor.toLowerCase()} vestida, no dia a dia</span></div>
     </div>
     <div class="card__body">
       <div class="card__row"><h3 class="card__name">${p.nome}</h3><span class="card__price">${reais(p.preco)}</span></div>
