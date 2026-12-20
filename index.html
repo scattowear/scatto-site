@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scatto — Camisetas oversized de algodão pesado.</title>
-<meta name="description" content="Scatto — Camisetas oversized de algodão pesado, feitas para acompanhar o seu dia.">
+<title>Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.</title>
+<meta name="description" content="Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.">
 <meta name="theme-color" content="#F4F1EC">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,6 +175,7 @@ body.menu-open .mnav { display: flex; }
 .manifesto__text span { color: rgba(251,250,247,.55); }
 .facts { list-style: none; display: grid; gap: 16px; margin-top: 88px; }
 .facts li { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(251,250,247,.8); }
+.manifesto__name { margin-top: 72px; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; color: rgba(251,250,247,.75); }
 .manifesto__origin { margin-top: 48px; font-size: 12px; color: rgba(251,250,247,.45); }
 @media (min-width: 900px) { .facts { grid-template-columns: repeat(3, auto); justify-content: start; gap: 72px; } }
 .mark { display: block; width: auto; }
@@ -235,6 +236,7 @@ body.menu-open .mnav { display: flex; }
 .footer { padding: 96px 0 40px; border-top: 1px solid var(--line); }
 .footer__top { display: grid; gap: 40px; padding-bottom: 64px; }
 .footer__mark { height: 20px; margin-bottom: 24px; color: var(--ink); }
+.footer__sign { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink-2); margin-bottom: 14px; }
 .footer__sum { font-size: 13px; color: var(--ink-2); max-width: 360px; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0 32px; }
 .footer__links a, .footer__links button { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); transition: color var(--slow) var(--ease); }
@@ -507,6 +509,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <li>Acabamento revisado peça a peça</li>
         <li>Produzida após o seu pedido</li>
       </ul>
+      <p class="manifesto__name reveal">Scatto, em italiano, é o instante de um clique. <em>Um segundo que fica.</em></p>
       <p class="manifesto__origin reveal">Criada em Campina Grande, PB.</p>
     </div>
   </section>
@@ -597,7 +600,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <div><svg class="mark footer__mark" viewBox="404 296 726 424" fill="currentColor" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg><p class="footer__sum" id="footerSum"></p></div>
+      <div><svg class="mark footer__mark" viewBox="404 296 726 424" fill="currentColor" aria-hidden="true"><path d="M612 300H1113L1043 353H600C568 353 545 370 545 387C545 405 562 420 585 420H972L900 472H585C530 472 484 440 484 393C484 340 545 300 612 300Z"/><path d="M473 524H1126L1038 586H408Z"/><path d="M511 647H980L898 716H595Z"/></svg><p class="footer__sign">Um segundo que fica.</p><p class="footer__sum" id="footerSum"></p></div>
       <nav class="footer__links" aria-label="Rodapé">
         <a href="https://instagram.com/scattowear" target="_blank" rel="noopener">Instagram</a>
         <a href="#atendimento">Atendimento</a>
@@ -908,7 +911,7 @@ function fecharPdp() {
   if (!document.body.classList.contains("pdp-open")) return;
   document.body.classList.remove("pdp-open");
   pdp.setAttribute("aria-hidden", "true");
-  document.title = "Scatto — Camisetas oversized de algodão pesado.";
+  document.title = "Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.";
   atual = null;
 }
 function rotear() {
