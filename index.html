@@ -278,10 +278,56 @@ body.order-open .panel { transform: none; visibility: visible; transition: trans
 /* aviso rápido */
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 20px); padding: 13px 20px; border-radius: 99px; background: var(--ink); color: var(--white); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .4s var(--ease); width: max-content; max-width: calc(100% - 40px); text-align: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* abertura (só na primeira visita) */
+.intro { display: none; }
+html.has-intro .intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); overflow: hidden; cursor: pointer; }
+html.has-intro body { overflow: hidden; }
+.intro__light { position: absolute; inset: -20%; background: radial-gradient(ellipse 45% 40% at 50% 50%, rgba(255,246,228,.95), rgba(231,225,214,.55) 45%, transparent 70%); filter: blur(30px); transform: translateX(-60%); opacity: 0; animation: introLight 2.6s var(--ease) forwards; }
+.intro__in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.intro__logo { width: min(320px, 64vw); height: auto; color: var(--ink); overflow: visible; }
+.intro__logo > * { opacity: 0; filter: blur(8px); transform: translateY(14px); animation: introLetter .9s var(--ease) forwards; animation-delay: calc(.35s + var(--i) * .08s); }
+.intro__line { width: 0; height: 1px; background: var(--accent); animation: introLine .7s var(--ease) 1.15s forwards; }
+.intro__cap { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); opacity: 0; animation: introFade .8s ease 1.35s forwards; }
+.intro.out { animation: introOut .8s var(--ease) forwards; }
+@keyframes introLight { 30% { opacity: 1; } 100% { opacity: 1; transform: translateX(15%); } }
+@keyframes introLetter { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes introLine { to { width: 64px; } }
+@keyframes introFade { to { opacity: 1; } }
+@keyframes introOut { to { opacity: 0; transform: translateY(-3%); visibility: hidden; } }
+
+/* aviso de cookies */
+.cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; display: flex; flex-direction: column; gap: 14px; max-width: 420px; padding: 18px 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(22,22,22,.08); font-size: 14px; color: var(--ink-2); opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.cookies.on { opacity: 1; transform: none; }
+.cookies[hidden] { display: none; }
+.cookies p b { color: var(--ink); font-weight: 500; }
+.cookies .btn { align-self: flex-start; min-height: 44px; padding: 0 22px; }
+@media (min-width: 640px) { .cookies { left: 24px; right: auto; bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { html.has-intro .intro { display: none; } html.has-intro body { overflow: auto; } }
+
 body.order-open .toast { bottom: auto; top: 76px; }
 </style>
+<script>
+/* Abertura só na primeira visita (lembrada no navegador) */
+try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-intro"); } catch (e) {}
+</script>
 </head>
 <body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__light"></div>
+  <div class="intro__in">
+    <svg class="intro__logo" viewBox="128 286 1912 120" fill="currentColor">
+        <path style="--i:0" fill="none" stroke="currentColor" stroke-width="18" d="M352 299H173A24 24 0 0 0 149 323A24 24 0 0 0 173 347H320A23 23 0 0 1 343 370A23 23 0 0 1 320 393H140"/>
+        <path style="--i:1" fill="none" stroke="currentColor" stroke-width="18" d="M705 299H528A24 24 0 0 0 504 323V369A24 24 0 0 0 528 393H705"/>
+        <path style="--i:2" d="M820 402L952 290H968L1098 402H1066L960 314L852 402Z"/>
+        <path style="--i:3" d="M1205 290H1390V308H1309V402H1287V308H1205Z"/>
+        <path style="--i:4" d="M1517 290H1702V308H1620V402H1598V308H1517Z"/>
+        <rect style="--i:5" fill="none" stroke="currentColor" stroke-width="18" x="1837" y="299" width="186" height="94" rx="38"/>
+    </svg>
+    <span class="intro__line"></span>
+    <span class="intro__cap">Campina Grande, PB</span>
+  </div>
+</div>
 
 <a class="sr" href="#colecao">Pular para a coleção</a>
 
@@ -489,6 +535,11 @@ body.order-open .toast { bottom: auto; top: 76px; }
     </table>
     <p class="dialog__fine">Medidas em centímetros, com a peça estendida. A modelagem já é ampla: na dúvida entre dois tamanhos, fale com a gente pelo WhatsApp.</p>
   </div>
+</div>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p><b>Sobre cookies.</b> Guardamos no seu navegador só o necessário para o site funcionar, como o seu pedido e este aviso. Não usamos cookies de propaganda nem de rastreamento.</p>
+  <button class="btn btn--solid" id="cookiesOk">Entendi</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -773,6 +824,37 @@ const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isInters
 $$(".reveal").forEach((el) => io.observe(el));
 
 renderPedido();
+
+/* =========================================================
+   Abertura e aviso de cookies
+   ========================================================= */
+const guardar = (k) => { try { localStorage.setItem(k, "1"); } catch (e) {} };
+const lido = (k) => { try { return !!localStorage.getItem(k); } catch (e) { return true; } };
+function mostrarCookies() {
+  if (lido("scatto-cookies")) return;
+  const c = $("#cookies");
+  c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("on")));
+}
+$("#cookiesOk").addEventListener("click", () => {
+  guardar("scatto-cookies");
+  const c = $("#cookies"); c.classList.remove("on"); setTimeout(() => (c.hidden = true), 500);
+});
+const root = document.documentElement;
+if (root.classList.contains("has-intro")) {
+  const intro = $("#intro");
+  let saiu = false;
+  const sair = () => {
+    if (saiu) return; saiu = true;
+    guardar("scatto-abertura");
+    intro.classList.add("out");
+    setTimeout(() => { root.classList.remove("has-intro"); intro.remove(); mostrarCookies(); }, 800);
+  };
+  setTimeout(sair, 2500);
+  intro.addEventListener("click", sair);
+  addEventListener("keydown", sair, { once: true });
+} else {
+  setTimeout(mostrarCookies, 900);
+}
 </script>
 </body>
 </html>
