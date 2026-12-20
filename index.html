@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.</title>
-<meta name="description" content="Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.">
+<title>Scatto — Um segundo que fica. Camisetas oversized 100% algodão.</title>
+<meta name="description" content="Scatto — Um segundo que fica. Camisetas oversized 100% algodão.">
 <meta name="theme-color" content="#F4F1EC">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,13 +298,13 @@ body.pdp-open .pdp { opacity: 1; visibility: visible; transition: opacity var(--
 .swatch { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid transparent; transition: border-color var(--slow) var(--ease); }
 .swatch i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
 .swatch[aria-pressed="true"] { border-color: var(--ink); }
-.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.sizes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
 .size { height: 48px; border: 1px solid var(--line); border-radius: 2px; font-size: 12px; letter-spacing: .1em; transition: border-color var(--slow) var(--ease), background var(--slow) var(--ease), color var(--slow) var(--ease); }
 .size:hover { border-color: var(--ink); }
 .size[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .pdp__add { width: 100%; margin-top: 28px; }
 .pdp__faq { margin-top: 48px; }
-.pdp__faq .table td, .pdp__faq .table th { padding: 10px 6px; font-size: 13px; }
+.pdp__faq .table td, .pdp__faq .table th { padding: 10px 4px; font-size: 13px; }
 @media (min-width: 900px) {
   .pdp__grid { grid-template-columns: 1.5fr 1fr; gap: clamp(56px, 7vw, 120px); align-items: start; }
   .pdp__gallery { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; margin: 0; padding: 0; gap: 12px; }
@@ -355,6 +355,17 @@ body.order-open .panel { transform: none; visibility: visible; transition: trans
 .table { width: 100%; border-collapse: collapse; margin-top: 24px; }
 .table th, .table td { padding: 14px 8px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
 .table th { font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+.table--sizes { table-layout: fixed; }
+.table--sizes th, .table--sizes td { padding: 12px 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table--sizes th { white-space: normal; letter-spacing: .1em; font-size: 10px; line-height: 1.3; vertical-align: bottom; hyphens: manual; }
+.table--sizes th:first-child, .table--sizes td:first-child { width: 21%; }
+.table--sizes th { letter-spacing: .08em !important; }
+.table--sizes .nowrap { white-space: nowrap; }
+@media (max-width: 420px) { .table--sizes td { font-size: 12px; } }
+.measure { margin-top: 20px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.measure p + p { margin-top: 4px; }
+.measure b { font-weight: 500; color: var(--ink); }
+.measure__tip { margin-top: 14px !important; padding-top: 14px; border-top: 1px solid var(--line); }
 .dialog__fine { margin-top: 18px; font-size: 13px; color: var(--ink-2); }
 #privacy { z-index: 70; }
 .privacy__text p { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
@@ -470,7 +481,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="hero__text reveal">
         <span class="label" data-collection>Day One</span>
         <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
-        <p class="lead">Camisetas oversized de algodão pesado, feitas para acompanhar o seu dia. Do primeiro compromisso ao último.</p>
+        <p class="lead">Camisetas oversized 100% algodão, feitas para acompanhar o seu dia. Do primeiro compromisso ao último.</p>
         <a class="btn btn--solid" href="#colecao">Ver coleção</a>
       </div>
       <div class="hero__img ph reveal" role="img" aria-label="Foto provisória: pessoa de camiseta oversized num café de rua, de manhã">
@@ -510,8 +521,8 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <!-- ================= A PEÇA ================= -->
   <section class="piece" id="a-peca">
     <div class="wrap piece__grid">
-      <div class="piece__img ph reveal" role="img" aria-label="Foto provisória: detalhe da gola canelada e do tecido">
-        <span class="ph__cap">Foto: detalhe da gola canelada e do tecido</span>
+      <div class="piece__img ph reveal" role="img" aria-label="Foto provisória: detalhe da gola e do tecido">
+        <span class="ph__cap">Foto: detalhe da gola e do tecido</span>
       </div>
       <div class="piece__text reveal">
         <span class="label">A peça</span>
@@ -680,7 +691,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <button class="btn btn--solid pdp__add" id="pdpAdd">Adicionar ao pedido</button>
         <div class="faq pdp__faq">
           <details><summary>Tecido e caimento</summary><div class="faq__body" id="pdpTecido"></div></details>
-          <details><summary>Cuidados</summary><div class="faq__body"><p>Lavar do avesso, em água fria.</p><p>Não usar secadora.</p><p>Passar do avesso.</p></div></details>
+          <details><summary>Cuidados</summary><div class="faq__body"><p>Lave do avesso, à mão ou em ciclo delicado.</p><p>Não use alvejante.</p><p>Seque à sombra.</p><p>Passe em temperatura baixa e do avesso, sem passar o ferro sobre a estampa.</p></div></details>
           <details><summary>Tamanhos</summary><div class="faq__body" id="pdpTamanhos"></div></details>
           <details><summary>Produção e entrega</summary><div class="faq__body" id="pdpEntrega"></div></details>
         </div>
@@ -715,11 +726,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div><span class="label">Tamanhos</span><h2 id="sizeTitle">Guia de tamanhos</h2></div>
       <button class="x" data-close-sizes aria-label="Fechar">×</button>
     </div>
-    <table class="table">
-      <thead><tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th></tr></thead>
-      <tbody id="sizeRows"></tbody>
-    </table>
-    <p class="dialog__fine">Medidas em centímetros, com a peça estendida. A modelagem já é ampla: na dúvida entre dois tamanhos, fale com o nosso atendimento.</p>
+    <div id="sizeGuideBody"></div>
   </div>
 </div>
 
@@ -764,7 +771,7 @@ const WHATSAPP_NUMERO = "558393706021";      // só números: 55 + DDD + número
 const NOME_COLECAO = "Day One";          // nome da coleção, sempre assim: Day One
 const MOSTRAR_ROLES = false;                 // true mostra o bloco "Rolês Scatto" na comunidade
 const PRAZO_PRODUCAO_DIAS = 7;                // dias úteis para produzir a peça
-const GRAMATURA = "240 g/m²";                 // entre 220 e 260
+const GRAMATURA = "200 g/m²";                 // dado do fornecedor
 const ENTREGA_TEXTO = "Atendemos Campina Grande e região. Para outras cidades, fale com o nosso atendimento.";
 const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento, com a peça sem uso e com a etiqueta. Fale com o atendimento para combinar.";
 
@@ -778,21 +785,24 @@ const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em at
 //          de frente daquela cor ("" mostra o espaço provisório).
 // EXEMPLO: nomes, preços e cores abaixo são provisórios.
 // =========================================================
-const PRETO    = { nome: "Preto lavado", hex: "#2E2C2A" };
-const OFFWHITE = { nome: "Off-white",    hex: "#EEEAE2" };
-const AREIA    = { nome: "Areia",        hex: "#D6CBB8" };
-const MUSGO    = { nome: "Verde-musgo",  hex: "#4F5B3A" };
+// Cores disponíveis (nome exibido e cor aproximada da bolinha). Máximo de 3 por modelo.
+const PRETO          = { nome: "Preto",             hex: "#161616" };
+const OFFWHITE       = { nome: "Off-white",         hex: "#EFEBE3" };
+const PRETO_ESTONADO = { nome: "Preto estonado",    hex: "#3A3A3A" };
+const VERDE_MILITAR  = { nome: "Verde militar",     hex: "#4B5132" };
+const MARROM         = { nome: "Marrom",            hex: "#5B4334" };
+const CINZA          = { nome: "Cinza envelhecido", hex: "#8C8A86" };
 
 const PRODUTOS = [
   {
     id: "tee-01", modelo: "TEE 01", nome: "ESSENTIAL", preco: 159, colecao: "Day One",
-    descricao: "A camiseta base. Algodão pesado, caimento amplo e um logo pequeno no peito, para usar do começo ao fim do dia.",
-    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" }, { ...AREIA, foto: "" } ],
+    descricao: "A camiseta base. 100% algodão, caimento amplo e um logo pequeno no peito, para usar do começo ao fim do dia.",
+    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" }, { ...MARROM, foto: "" } ],
   },
   {
     id: "tee-02", modelo: "TEE 02", nome: "BACK DETAIL", preco: 179, colecao: "Day One",
-    descricao: "O mesmo corte da TEE 01, com um detalhe discreto nas costas. Algodão pesado e acabamento revisado peça a peça.",
-    cores: [ { ...PRETO, foto: "" }, { ...AREIA, foto: "" }, { ...MUSGO, foto: "" } ],
+    descricao: "O mesmo corte da TEE 01, com um detalhe discreto nas costas. 100% algodão e acabamento revisado peça a peça.",
+    cores: [ { ...PRETO, foto: "" }, { ...MARROM, foto: "" }, { ...VERDE_MILITAR, foto: "" } ],
   },
   {
     id: "tee-03", modelo: "TEE 03", nome: "", preco: 169, colecao: "",          // EXEMPLO: preencher nome, preço e descrição
@@ -802,21 +812,30 @@ const PRODUTOS = [
   {
     id: "tee-04", modelo: "TEE 04", nome: "", preco: 169, colecao: "",          // EXEMPLO
     descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
-    cores: [ { ...OFFWHITE, foto: "" }, { ...AREIA, foto: "" } ],
+    cores: [ { ...OFFWHITE, foto: "" }, { ...MARROM, foto: "" } ],
   },
   {
     id: "tee-05", modelo: "TEE 05", nome: "", preco: 179, colecao: "",          // EXEMPLO
     descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
-    cores: [ { ...PRETO, foto: "" }, { ...MUSGO, foto: "" } ],
+    cores: [ { ...PRETO, foto: "" }, { ...VERDE_MILITAR, foto: "" } ],
   },
 ];
-const TAMANHOS = ["P", "M", "G", "GG"];
+const TAMANHOS = ["PP", "P", "M", "G", "GG", "G1", "G2"];
 
-// Guia de tamanhos (cm): [largura do peito, comprimento]
-const MEDIDAS = { P: [56, 70], M: [58, 72], G: [61, 74], GG: [64, 76] };
+// Guia de tamanhos (cm, dados do fornecedor): [largura, comprimento, manga, busto (volta)]
+// "Altura" na tabela do fornecedor = Comprimento aqui.
+const MEDIDAS = {
+  PP: [56, 76, 40, 112],
+  P:  [58, 78, 42, 118],
+  M:  [60, 80, 44, 124],
+  G:  [62, 82, 46, 128],
+  GG: [64, 84, 48, 132],
+  G1: [68, 86, 48, 136],
+  G2: [70, 88, 50, 140],
+};
 
 // Demais fotos da página da peça (opcional). A chave é modelo-cor.
-// Ex.: "tee-01-preto-lavado": { costas: "assets/fotos/tee-01-preto-costas.jpg", vestida: "assets/fotos/tee-01-preto-vestida.jpg" }
+// Ex.: "tee-01-preto": { costas: "assets/fotos/tee-01-preto-costas.jpg", vestida: "assets/fotos/tee-01-preto-vestida.jpg" }
 const FOTOS = {};
 const GALERIA = [
   ["frente", "frente, fundo claro"],
@@ -827,12 +846,15 @@ const GALERIA = [
 ];
 
 // Ficha da peça
+// Ficha técnica (dados do fornecedor). Aparece em "A peça" e na aba "Tecido e caimento".
 const FICHA = [
-  ["Tecido", "Algodão 100%, fio 30.1 penteado"],
-  ["Gramatura", GRAMATURA],
-  ["Corte", "Oversized, ombro caído"],
-  ["Gola", "Canelada e firme"],
-  ["Lavagem", "Pré-encolhida, mantém a modelagem"],
+  // [rótulo, valor em "A peça", frase completa na página da peça]
+  ["Malha", "100% algodão", "Malha 100% algodão"],
+  ["Gramatura", GRAMATURA, `Gramatura ${GRAMATURA}`],
+  ["Fio", "26.1 penteado", "Fio 26.1 penteado"],
+  ["Lavagem", "Pré-encolhida, para manter a modelagem depois das lavagens", "Pré-encolhida, para manter a modelagem depois das lavagens"],
+  ["Corte", "Oversized", "Corte oversized"],
+  ["Produção", "Produzida após o seu pedido, com acabamento revisado peça a peça", "Produzida após o seu pedido, com acabamento revisado peça a peça"],
 ];
 
 // Rolês Scatto (exemplos; só aparecem com MOSTRAR_ROLES = true)
@@ -881,16 +903,25 @@ const MSG = { atendimento: "Olá, Scatto. Gostaria de falar com o atendimento." 
 $$("[data-wa]").forEach((a) => (a.href = waLink(MSG[a.dataset.wa])));
 
 $("#specs").innerHTML = FICHA.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-$("#footerSum").textContent = `Camisetas oversized de algodão pesado. ${ENTREGA_TEXTO}`;
+$("#footerSum").textContent = `Camisetas oversized 100% algodão. ${ENTREGA_TEXTO}`;
 $("#faqEntrega").textContent = ENTREGA_TEXTO;
 $("#orderInfo").textContent = `Produção em até ${PRAZO_PRODUCAO_DIAS} dias úteis. ${ENTREGA_TEXTO}`;
 $("#faqPrazo").textContent = `Cada peça é produzida após o pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`;
 $("#faqTrocas").textContent = TROCAS_TEXTO;
 $$("[data-faq]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.faq); if (d) d.open = true; }));
-const linhasMedidas = TAMANHOS.map((t) => `<tr><td>${t}</td><td>${MEDIDAS[t][0]} cm</td><td>${MEDIDAS[t][1]} cm</td></tr>`).join("");
-$("#sizeRows").innerHTML = linhasMedidas;
-$("#pdpTecido").innerHTML = `<p>Algodão 100%, fio 30.1 penteado, ${GRAMATURA}. Pré-encolhida, para manter a modelagem.</p><p>Corte oversized, ombro caído e gola canelada firme.</p>`;
-$("#pdpTamanhos").innerHTML = `<table class="table"><thead><tr><th>Tamanho</th><th>Largura</th><th>Comprimento</th></tr></thead><tbody>${linhasMedidas}</tbody></table><p style="margin-top:12px">Medidas em centímetros, com a peça estendida.</p>`;
+const tabelaMedidas = `<table class="table table--sizes"><thead><tr><th>Tamanho</th><th>Largura</th><th>Compri&shy;mento</th><th>Manga</th><th>Busto <span class="nowrap">(volta)</span></th></tr></thead><tbody>${
+  TAMANHOS.map((t) => `<tr><td>${t}</td>${MEDIDAS[t].map((n) => `<td>${n} cm</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const comoMedir = `<div class="measure">
+  <p><b>Largura:</b> de um lado ao outro da barra, com a peça estendida.</p>
+  <p><b>Comprimento:</b> do ombro, junto à gola, até a barra.</p>
+  <p><b>Manga:</b> da gola até a ponta da manga.</p>
+  <p><b>Busto:</b> a volta inteira da peça na altura do peito.</p>
+  <p>Medidas da peça estendida, sem esticar. Podem variar até 2 cm.</p>
+  <p class="measure__tip">A modelagem já é oversized. Para um caimento mais ajustado, escolha um tamanho abaixo do seu habitual.</p>
+</div>`;
+$("#sizeGuideBody").innerHTML = tabelaMedidas + comoMedir;
+$("#pdpTecido").innerHTML = FICHA.map(([, , f]) => `<p>${f}</p>`).join("");
+$("#pdpTamanhos").innerHTML = tabelaMedidas + comoMedir;
 $("#pdpEntrega").innerHTML = `<p>Produzida após o seu pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.</p><p>${ENTREGA_TEXTO}</p>`;
 
 if (MOSTRAR_ROLES) {
@@ -1063,7 +1094,7 @@ function fecharPdp() {
   if (!document.body.classList.contains("pdp-open")) return;
   document.body.classList.remove("pdp-open");
   pdp.setAttribute("aria-hidden", "true");
-  document.title = "Scatto — Um segundo que fica. Camisetas oversized de algodão pesado.";
+  document.title = "Scatto — Um segundo que fica. Camisetas oversized 100% algodão.";
   atual = null;
 }
 function rotear() {
