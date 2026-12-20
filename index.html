@@ -785,6 +785,7 @@ const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em at
 //   nome: nome do modelo (ESSENTIAL). Vazio mostra só o código.
 //   preco: sem centavos
 //   colecao: selo discreto no card ("Day One") ou "" para nenhum
+//   MOCKUP: as fotos em assets/images/mock/ são ilustrações; troque pelas fotos reais.
 //   cores: a primeira vem selecionada. hex é a bolinha; foto é a foto
 //          de frente daquela cor ("" mostra o espaço provisório).
 // EXEMPLO: nomes, preços e cores abaixo são provisórios.
@@ -801,27 +802,27 @@ const PRODUTOS = [
   {
     id: "tee-01", modelo: "TEE 01", nome: "ESSENTIAL", preco: 159, colecao: "Day One",
     descricao: "A camiseta base. 100% algodão, caimento amplo e um logo pequeno no peito, para usar do começo ao fim do dia.",
-    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" }, { ...MARROM, foto: "" } ],
+    cores: [ { ...PRETO, foto: "assets/images/mock/tee-01-preto.jpg" }, { ...OFFWHITE, foto: "assets/images/mock/tee-01-off-white.jpg" }, { ...MARROM, foto: "assets/images/mock/tee-01-marrom.jpg" } ],
   },
   {
     id: "tee-02", modelo: "TEE 02", nome: "BACK DETAIL", preco: 179, colecao: "Day One",
-    descricao: "O mesmo corte da TEE 01, com um detalhe discreto nas costas. 100% algodão e acabamento revisado peça a peça.",
-    cores: [ { ...PRETO, foto: "" }, { ...MARROM, foto: "" }, { ...VERDE_MILITAR, foto: "" } ],
+    descricao: "O mesmo corte da TEE 01, com o nome Scatto no alto do peito e um detalhe discreto nas costas. 100% algodão e acabamento revisado peça a peça.",
+    cores: [ { ...MARROM, foto: "assets/images/mock/tee-02-marrom.jpg" }, { ...PRETO, foto: "assets/images/mock/tee-02-preto.jpg" }, { ...VERDE_MILITAR, foto: "assets/images/mock/tee-02-verde-militar.jpg" } ],
   },
   {
     id: "tee-03", modelo: "TEE 03", nome: "", preco: 169, colecao: "",          // EXEMPLO: preencher nome, preço e descrição
     descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
-    cores: [ { ...PRETO, foto: "" }, { ...OFFWHITE, foto: "" } ],
+    cores: [ { ...OFFWHITE, foto: "assets/images/mock/tee-03-off-white.jpg" }, { ...PRETO_ESTONADO, foto: "assets/images/mock/tee-03-preto-estonado.jpg" } ],
   },
   {
     id: "tee-04", modelo: "TEE 04", nome: "", preco: 169, colecao: "",          // EXEMPLO
     descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
-    cores: [ { ...OFFWHITE, foto: "" }, { ...MARROM, foto: "" } ],
+    cores: [ { ...VERDE_MILITAR, foto: "assets/images/mock/tee-04-verde-militar.jpg" }, { ...OFFWHITE, foto: "assets/images/mock/tee-04-off-white.jpg" } ],
   },
   {
     id: "tee-05", modelo: "TEE 05", nome: "", preco: 179, colecao: "",          // EXEMPLO
     descricao: "Descrição provisória. Duas ou três linhas sobre o modelo.",
-    cores: [ { ...PRETO, foto: "" }, { ...VERDE_MILITAR, foto: "" } ],
+    cores: [ { ...CINZA, foto: "assets/images/mock/tee-05-cinza-envelhecido.jpg" }, { ...PRETO, foto: "assets/images/mock/tee-05-preto.jpg" } ],
   },
 ];
 const TAMANHOS = ["PP", "P", "M", "G", "GG", "G1", "G2"];
@@ -965,7 +966,7 @@ $("#filters").innerHTML = [`<button class="chip" data-filter="todas" aria-presse
 
 function fotoCard(v) {
   return `${midia(v.id, "frente", `${v.nome}, ${v.cor.toLowerCase()}, frente`, corEscura(v.hex) ? "ph--dark" : "", v.hex)}
-      ${midia(v.id, "vestida", `${v.nome}, ${v.cor.toLowerCase()}, vestida`, "ph--worn", "#D9D1C3")}`;
+      ${(FOTOS[v.id] || {}).vestida ? midia(v.id, "vestida", `${v.nome}, ${v.cor.toLowerCase()}, vestida`, "ph--worn", "#D9D1C3") : ""}`;
 }
 $("#rail").innerHTML = PRODUTOS.map((m) => {
   const v = variante(m.id, slug(m.cores[0].nome));
