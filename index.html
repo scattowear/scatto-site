@@ -488,7 +488,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <span class="label" data-collection>Day One</span>
         <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
         <p class="lead">Camisetas oversized 100% algodão, feitas para acompanhar o seu dia. Do primeiro compromisso ao último.</p>
-        <a class="btn btn--solid" href="#colecao">Ver coleção</a>
+        <a class="btn btn--solid" href="#colecao">Use Scatto</a>
       </div>
       <div class="hero__img ph reveal" role="img" aria-label="Foto provisória: pessoa de camiseta oversized num café de rua, de manhã">
         <span class="ph__cap">Foto: pessoa de camiseta oversized num café de rua, luz da manhã</span>
@@ -1182,7 +1182,7 @@ function renderPedido() {
   $("#openOrder").setAttribute("aria-label", `Meu pedido, ${n} ${n === 1 ? "peça" : "peças"}`);
   $("#orderFoot").hidden = !n;
   if (!n) {
-    $("#orderBody").innerHTML = `<div class="panel__empty"><p>Seu pedido está vazio.</p><a class="btn btn--line" href="#colecao" data-close-order>Ver coleção</a></div>`;
+    $("#orderBody").innerHTML = `<div class="panel__empty"><p>Seu pedido está vazio.</p><a class="btn btn--line" href="#colecao" data-close-order>Use Scatto</a></div>`;
     return;
   }
   $("#orderBody").innerHTML = pedido.map((i, k) => {
