@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scatto · Camisetas oversized premium · Campina Grande, PB</title>
-<meta name="description" content="Scatto: streetwear premium para o dia inteiro. Camisetas oversized de algodão pesado, feitas em Campina Grande, PB.">
+<title>Scatto · Camisetas oversized premium</title>
+<meta name="description" content="Scatto: streetwear premium para o dia inteiro. Camisetas oversized de algodão pesado, feitas para acompanhar o seu dia.">
 <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +169,7 @@ body.menu-open .mnav { display: flex; }
 .manifesto__text span { color: rgba(251,250,247,.62); }
 .facts { list-style: none; display: grid; margin-top: 64px; border-top: 1px solid rgba(251,250,247,.15); }
 .facts li { padding: 22px 0; border-bottom: 1px solid rgba(251,250,247,.15); font-size: 15px; display: flex; align-items: center; gap: 14px; }
+.manifesto__origin { margin-top: 36px; font-size: 13px; letter-spacing: .04em; color: rgba(251,250,247,.55); }
 .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8A9670; }
 @media (min-width: 900px) { .facts { grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 0; } .facts li { border-bottom: 0; border-top: 1px solid rgba(251,250,247,.15); } }
 
@@ -186,6 +187,8 @@ body.menu-open .mnav { display: flex; }
 .manifesto__top { display: flex; align-items: center; gap: 16px; }
 .manifesto__top .mark { height: 22px; color: var(--white); }
 .footer__mark { height: 26px; margin-bottom: 18px; color: var(--ink); }
+.community__ig { margin-top: 32px; }
+.roles[hidden] { display: none; }
 .roles { margin-top: clamp(56px, 8vw, 96px); display: grid; gap: 28px; }
 .roles__list { list-style: none; border-top: 1px solid var(--line); }
 .role { display: grid; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -280,6 +283,8 @@ body.order-open .panel { transform: none; visibility: visible; transition: trans
 .table th, .table td { padding: 14px 8px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
 .table th { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 .dialog__fine { margin-top: 16px; font-size: 13px; color: var(--ink-2); }
+#privacy { z-index: 70; }
+.privacy__text p { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
 
 /* aviso rápido */
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 20px); padding: 13px 20px; border-radius: 99px; background: var(--ink); color: var(--white); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s, transform .4s var(--ease); width: max-content; max-width: calc(100% - 40px); text-align: center; }
@@ -301,12 +306,29 @@ html.has-intro body { overflow: hidden; }
 @keyframes introFade { to { opacity: 1; } }
 @keyframes introOut { to { opacity: 0; transform: translateY(-3%); visibility: hidden; } }
 
-/* aviso de cookies */
-.cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; display: flex; flex-direction: column; gap: 14px; max-width: 420px; padding: 18px 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(22,22,22,.08); font-size: 14px; color: var(--ink-2); opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+/* aviso de cookies (LGPD) */
+.cookies { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(22,22,22,.08); font-size: 14px; color: var(--ink-2); opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 .cookies.on { opacity: 1; transform: none; }
 .cookies[hidden] { display: none; }
-.cookies p b { color: var(--ink); font-weight: 500; }
-.cookies .btn { align-self: flex-start; min-height: 44px; padding: 0 22px; }
+.cookies__text a, .cookies__text button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cookies__actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.cookies__actions .btn, .cookies__save { min-height: 44px; padding: 0 10px; font-size: 13px; }
+.cookies__actions .btn { color: var(--ink); }
+.cookies__actions .btn:hover { color: var(--white); }
+.cookies__prefs { margin-top: 16px; border-top: 1px solid var(--line); }
+.cookies__prefs[hidden] { display: none; }
+.pref { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pref b { color: var(--ink); font-weight: 500; }
+.pref p { grid-column: 1; font-size: 13px; line-height: 1.5; }
+.pref__always { grid-row: 1 / span 2; grid-column: 2; font-size: 12px; color: var(--accent); }
+.switch { grid-row: 1 / span 2; grid-column: 2; position: relative; width: 46px; height: 28px; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: 99px; background: var(--line); transition: background .25s; pointer-events: none; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--white); box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .25s var(--ease); }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(18px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cookies__save { width: 100%; margin-top: 16px; }
 @media (min-width: 640px) { .cookies { left: 24px; right: auto; bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) { html.has-intro .intro { display: none; } html.has-intro body { overflow: auto; } }
 
@@ -331,7 +353,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <rect style="--i:5" fill="none" stroke="currentColor" stroke-width="18" x="1837" y="299" width="186" height="94" rx="38"/>
     </svg>
     <span class="intro__line"></span>
-    <span class="intro__cap">Campina Grande, PB</span>
+    <span class="intro__cap" data-collection>Coleção 01</span>
   </div>
 </div>
 
@@ -375,7 +397,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="hero__text reveal">
         <span class="eyebrow" data-collection>Coleção 01</span>
         <h1 class="title">Para o dia<br><em>inteiro.</em></h1>
-        <p class="lead">Camisetas oversized de algodão pesado, feitas em Campina Grande. Do primeiro compromisso ao último.</p>
+        <p class="lead">Camisetas oversized de algodão pesado, feitas para acompanhar o seu dia. Do primeiro compromisso ao último.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#colecao">Ver a coleção</a>
         </div>
@@ -388,7 +410,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
 
   <!-- ================= FAIXA ================= -->
   <div class="strip">
-    <div class="wrap strip__in"><span data-collection>Coleção 01</span><span>Algodão 100%</span><span>Campina Grande, PB</span></div>
+    <div class="wrap strip__in"><span data-collection>Coleção 01</span><span>Algodão 100%</span><span>Oversized</span></div>
   </div>
 
   <!-- ================= VITRINE ================= -->
@@ -429,9 +451,10 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <p class="manifesto__text reveal">Seu dia não cabe em uma roupa só. <span>Começa cedo, passa pelo trabalho, pela rua, pelo café e às vezes termina tarde.</span> A Scatto foi feita para acompanhar tudo isso, do mesmo jeito do começo ao fim.</p>
       <ul class="facts reveal">
         <li>100% algodão</li>
-        <li>Feita em Campina Grande</li>
-        <li>Produzida sob encomenda para você</li>
+        <li>Acabamento revisado peça a peça</li>
+        <li>Produzida após o seu pedido</li>
       </ul>
+      <p class="manifesto__origin reveal">Criada em Campina Grande, PB.</p>
     </div>
   </section>
 
@@ -441,7 +464,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
       <div class="community__head reveal">
         <span class="eyebrow">Comunidade</span>
         <h2 class="h2">Quem veste Scatto.</h2>
-        <p class="lead">Gente de Campina, em todos os momentos do dia.</p>
+        <p class="lead">Gente real, em todos os momentos do dia.</p>
       </div>
       <div class="day reveal" aria-label="Um dia com a Scatto">
         <figure class="day__item">
@@ -466,12 +489,14 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         </figure>
       </div>
 
-      <div class="roles">
+      <p class="community__ig reveal"><a class="link" href="https://instagram.com/scattowear" target="_blank" rel="noopener">Siga @scattowear no Instagram</a></p>
+
+      <!-- Rolês Scatto: aparece só com MOSTRAR_ROLES = true (no topo do script) -->
+      <div class="roles" id="rolesBlock" hidden>
         <div class="reveal">
           <h3 class="h2" style="font-size:clamp(28px,3vw,38px)">Rolês Scatto</h3>
           <p class="lead" style="margin-top:12px">Encontros da galera em Campina.</p>
           <p style="margin-top:12px;font-size:15px;color:var(--ink-2)">Corrida cedo, café depois, fim de tarde junto. Abertos para quem quiser chegar.</p>
-          <p style="margin-top:20px"><a class="link" href="https://instagram.com/scattowear" target="_blank" rel="noopener">Siga @scattowear no Instagram</a></p>
         </div>
         <div class="reveal">
           <ul class="roles__list" id="roles"></ul>
@@ -485,13 +510,13 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   <section class="list" id="lista">
     <div class="wrap reveal">
       <span class="eyebrow">Lista Scatto</span>
-      <h2 class="h2">Entre na lista e saiba primeiro das novas coleções e dos próximos rolês.</h2>
+      <h2 class="h2" id="listTitle">Entre na lista e saiba primeiro das novas coleções.</h2>
       <form class="list__form" id="listForm">
         <label class="sr" for="listInput">Seu e-mail ou celular</label>
         <input id="listInput" type="text" placeholder="Seu e-mail ou celular" required>
         <button class="btn btn--solid" type="submit">Entrar na lista</button>
       </form>
-      <p class="list__fine">Só avisos de coleção e de rolês. Nada mais.</p>
+      <p class="list__fine" id="listFine">Só avisos de novas coleções. Nada mais.</p>
     </div>
   </section>
 
@@ -506,7 +531,7 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <div class="faq">
           <details><summary>Como finalizo meu pedido?</summary><p>Monte seu pedido no site e clique em Finalizar pedido. Nosso atendimento confirma tamanho, pagamento e entrega com você.</p></details>
           <details><summary>Qual o prazo?</summary><p id="faqPrazo"></p></details>
-          <details><summary>Vocês entregam onde?</summary><p>No momento, entregamos em Campina Grande.</p></details>
+          <details><summary>Vocês entregam onde?</summary><p id="faqEntrega"></p></details>
           <details><summary>Como escolho o tamanho?</summary><p>Veja as medidas de cada tamanho no <button class="inline-link" data-open-sizes>guia de tamanhos</button>.</p></details>
           <details id="faq-trocas"><summary>Posso trocar?</summary><p id="faqTrocas"></p></details>
         </div>
@@ -527,9 +552,11 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
         <a href="#atendimento">Atendimento</a>
         <a href="#faq-trocas" data-faq="faq-trocas">Trocas</a>
         <button data-open-sizes>Guia de tamanhos</button>
+        <button data-open-cookies>Preferências de cookies</button>
+        <button data-open-privacy>Política de privacidade</button>
       </nav>
     </div>
-    <p class="footer__bottom">© 2026 Scatto · Campina Grande, PB</p>
+    <p class="footer__bottom">© 2026 Scatto · Criada em Campina Grande, PB</p>
   </div>
 </footer>
 
@@ -567,9 +594,35 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
   </div>
 </div>
 
-<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
-  <p><b>Sobre cookies.</b> Guardamos no seu navegador só o necessário para o site funcionar, como o seu pedido e este aviso. Não usamos cookies de propaganda nem de rastreamento.</p>
-  <button class="btn btn--solid" id="cookiesOk">Entendi</button>
+<div class="cookies" id="cookies" role="dialog" aria-label="Preferências de cookies" hidden>
+  <p class="cookies__text">Usamos cookies essenciais para o site funcionar e, com a sua permissão, cookies para entender como o site é usado e melhorar sua experiência. <button data-open-privacy>Política de privacidade</button></p>
+  <div class="cookies__actions">
+    <button class="btn btn--line" data-consent="aceitar">Aceitar</button>
+    <button class="btn btn--line" data-consent="recusar">Recusar</button>
+    <button class="btn btn--line" data-consent="personalizar" aria-expanded="false" aria-controls="cookiePrefs">Personalizar</button>
+  </div>
+  <div class="cookies__prefs" id="cookiePrefs" hidden>
+    <div class="pref"><b>Essenciais</b><span class="pref__always">Sempre ativos</span><p>Necessários para o site funcionar, como guardar o seu pedido e esta escolha.</p></div>
+    <div class="pref"><b id="lbAnalise">Análise</b><label class="switch"><input type="checkbox" id="ckAnalise" role="switch" aria-labelledby="lbAnalise"><span></span></label><p>Estatísticas de visitas, para entender como o site é usado.</p></div>
+    <div class="pref"><b id="lbMarketing">Marketing</b><label class="switch"><input type="checkbox" id="ckMarketing" role="switch" aria-labelledby="lbMarketing"><span></span></label><p>Pixel da Meta e anúncios, para mostrar a Scatto a quem possa se interessar.</p></div>
+    <button class="btn btn--solid cookies__save" data-consent="salvar">Salvar preferências</button>
+  </div>
+</div>
+
+<!-- Política de privacidade (texto provisório) -->
+<div class="dialog" id="privacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true">
+  <div class="dialog__box">
+    <div class="dialog__head">
+      <div><span class="eyebrow">Privacidade</span><h2 id="privacyTitle">Política de privacidade</h2></div>
+      <button class="x" data-close-privacy aria-label="Fechar">×</button>
+    </div>
+    <div class="privacy__text">
+      <p>A Scatto usa os dados que você compartilha só para atender o seu pedido e, se você quiser, para avisar sobre novas coleções.</p>
+      <p>Cookies essenciais guardam o seu pedido e a sua escolha de cookies neste navegador. Cookies de análise e de marketing só são usados se você permitir, e você pode mudar isso quando quiser em "Preferências de cookies", no rodapé.</p>
+      <p>Para pedir acesso, correção ou exclusão dos seus dados, fale com o nosso atendimento.</p>
+      <p class="dialog__fine">Texto provisório. Substituir pela política oficial da Scatto.</p>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -580,9 +633,10 @@ try { if (!localStorage.getItem("scatto-abertura") && !matchMedia("(prefers-redu
    ========================================================= */
 const WHATSAPP_NUMERO = "558393706021";      // só números: 55 + DDD + número
 const NOME_COLECAO = "Coleção 01";
+const MOSTRAR_ROLES = false;                 // true mostra o bloco "Rolês Scatto" na comunidade
 const PRAZO_PRODUCAO_DIAS = 7;                // dias úteis para produzir a peça
 const GRAMATURA = "240 g/m²";                 // entre 220 e 260
-const ENTREGA_TEXTO = "Entrega em Campina Grande.";
+const ENTREGA_TEXTO = "Atendemos Campina Grande e região. Para outras cidades, fale com o nosso atendimento.";
 const TROCAS_TEXTO = "Sim. A primeira troca de tamanho é por nossa conta, em até 7 dias após o recebimento, com a peça sem uso e com a etiqueta. Fale com o atendimento para combinar.";
 
 // Produtos da coleção (um item por combinação de peça e cor)
@@ -646,18 +700,24 @@ const MSG = {
 $$("[data-wa]").forEach((a) => (a.href = waLink(MSG[a.dataset.wa])));
 
 $("#specs").innerHTML = FICHA.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-$("#footerSum").textContent = `Camisetas oversized premium, feitas em Campina Grande. ${ENTREGA_TEXTO}`;
+$("#footerSum").textContent = `Camisetas oversized premium, feitas para acompanhar o seu dia. ${ENTREGA_TEXTO}`;
+$("#faqEntrega").textContent = ENTREGA_TEXTO;
 $("#orderInfo").textContent = `Produção em até ${PRAZO_PRODUCAO_DIAS} dias úteis. ${ENTREGA_TEXTO}`;
 $("#faqPrazo").textContent = `Cada peça é produzida após o pedido, em até ${PRAZO_PRODUCAO_DIAS} dias úteis.`;
 $("#faqTrocas").textContent = TROCAS_TEXTO;
 $$("[data-faq]").forEach((a) => a.addEventListener("click", () => { const d = document.getElementById(a.dataset.faq); if (d) d.open = true; }));
 $("#sizeRows").innerHTML = TAMANHOS.map((t) => `<tr><td><b>${t}</b></td><td>${MEDIDAS[t][0]} cm</td><td>${MEDIDAS[t][1]} cm</td></tr>`).join("");
-$("#roles").innerHTML = ROLES.map((r) => `
+if (MOSTRAR_ROLES) {
+  $("#rolesBlock").hidden = false;
+  $("#listTitle").textContent = "Entre na lista e saiba primeiro das novas coleções e dos próximos rolês.";
+  $("#listFine").textContent = "Só avisos de coleção e de rolês. Nada mais.";
+  $("#roles").innerHTML = ROLES.map((r) => `
   <li class="role">
     <div><div class="role__date">${r.data}</div><div class="role__meta">${r.dia}, ${r.hora}</div></div>
     <div><div class="role__name">${r.nome}</div><div class="role__meta">${r.local}</div></div>
     <a class="btn btn--line" href="${waLink(`Olá, Scatto! Quero participar do rolê de ${r.nome.toLowerCase()} (${r.data}).`)}" target="_blank" rel="noopener">Quero participar</a>
   </li>`).join("");
+}
 
 /* =========================================================
    Vitrine
@@ -843,16 +903,81 @@ renderPedido();
    Abertura e aviso de cookies
    ========================================================= */
 const guardar = (k) => { try { localStorage.setItem(k, "1"); } catch (e) {} };
-const lido = (k) => { try { return !!localStorage.getItem(k); } catch (e) { return true; } };
-function mostrarCookies() {
-  if (lido("scatto-cookies")) return;
-  const c = $("#cookies");
-  c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("on")));
+
+/* ---------------------------------------------------------
+   Consentimento de cookies (LGPD)
+   Nada de análise ou marketing carrega antes do aceite.
+   Para ligar uma ferramenta no futuro, coloque o código dela
+   dentro de carregarScriptsOpcionais(), na categoria certa.
+   --------------------------------------------------------- */
+const CHAVE_CONSENTIMENTO = "scatto-consentimento";
+function lerConsentimento() {
+  try { return JSON.parse(localStorage.getItem(CHAVE_CONSENTIMENTO)); } catch (e) { return null; }
 }
-$("#cookiesOk").addEventListener("click", () => {
-  guardar("scatto-cookies");
-  const c = $("#cookies"); c.classList.remove("on"); setTimeout(() => (c.hidden = true), 500);
+function salvarConsentimento(analise, marketing) {
+  const c = { essenciais: true, analise: !!analise, marketing: !!marketing, data: new Date().toISOString() };
+  try { localStorage.setItem(CHAVE_CONSENTIMENTO, JSON.stringify(c)); } catch (e) {}
+  return c;
+}
+function carregarScript(src) {
+  if (document.querySelector(`script[src="${src}"]`)) return;
+  const sc = document.createElement("script"); sc.src = src; sc.async = true; document.head.appendChild(sc);
+}
+const scriptsCarregados = { analise: false, marketing: false };
+function carregarScriptsOpcionais(c) {
+  if (!c) return;
+  if (c.analise && !scriptsCarregados.analise) {
+    scriptsCarregados.analise = true;
+    // Ex.: estatísticas de visitas. carregarScript("https://...");
+  }
+  if (c.marketing && !scriptsCarregados.marketing) {
+    scriptsCarregados.marketing = true;
+    // Ex.: Pixel da Meta. carregarScript("https://connect.facebook.net/en_US/fbevents.js");
+  }
+}
+
+const bannerCookies = $("#cookies");
+const prefsCookies = $("#cookiePrefs");
+function abrirCookies(comPreferencias) {
+  const c = lerConsentimento();
+  $("#ckAnalise").checked = !!(c && c.analise);
+  $("#ckMarketing").checked = !!(c && c.marketing);
+  prefsCookies.hidden = !comPreferencias;
+  $('[data-consent="personalizar"]').setAttribute("aria-expanded", !!comPreferencias);
+  bannerCookies.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => bannerCookies.classList.add("on")));
+}
+function fecharCookies() {
+  bannerCookies.classList.remove("on");
+  setTimeout(() => (bannerCookies.hidden = true), 500);
+}
+function mostrarCookies() { if (!lerConsentimento()) abrirCookies(false); }
+bannerCookies.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-consent]"); if (!b) return;
+  const acao = b.dataset.consent;
+  if (acao === "personalizar") {
+    prefsCookies.hidden = !prefsCookies.hidden;
+    b.setAttribute("aria-expanded", !prefsCookies.hidden);
+    return;
+  }
+  let c;
+  if (acao === "aceitar") c = salvarConsentimento(true, true);
+  else if (acao === "recusar") c = salvarConsentimento(false, false);
+  else c = salvarConsentimento($("#ckAnalise").checked, $("#ckMarketing").checked);
+  carregarScriptsOpcionais(c);
+  fecharCookies();
+  aviso("Preferências de cookies salvas.");
 });
+$$("[data-open-cookies]").forEach((b) => b.addEventListener("click", () => abrirCookies(true)));
+carregarScriptsOpcionais(lerConsentimento());
+
+const privacidade = $("#privacy");
+function abrirPrivacidade() { privacidade.classList.add("on"); privacidade.setAttribute("aria-hidden", "false"); setTimeout(() => $("[data-close-privacy]", privacidade).focus(), 60); }
+function fecharPrivacidade() { privacidade.classList.remove("on"); privacidade.setAttribute("aria-hidden", "true"); }
+$$("[data-open-privacy]").forEach((b) => b.addEventListener("click", abrirPrivacidade));
+privacidade.addEventListener("click", (e) => { if (e.target === privacidade || e.target.closest("[data-close-privacy]")) fecharPrivacidade(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && privacidade.classList.contains("on")) fecharPrivacidade(); });
+
 const root = document.documentElement;
 if (root.classList.contains("has-intro")) {
   const intro = $("#intro");
